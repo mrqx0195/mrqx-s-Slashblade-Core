@@ -1,0 +1,24 @@
+{
+    "blend": {
+        "func": "add",
+        "srcrgb": "one",
+        "dstrgb": "zero"
+    },
+    "vertex": "sbr_core:radial_blur",
+    "fragment": "sbr_core:radial_blur",
+    "attributes": [ "Position" ],
+    "samplers": [
+        { "name": "DiffuseSampler" }
+    ],
+    "uniforms": [
+        { "name": "ProjMat", "type": "matrix4x4", "count": 16, "values": [ 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0 ] },
+        { "name": "InSize", "type": "float", "count": 2, "values": [ 1.0, 1.0 ] },
+        { "name": "OutSize", "type": "float", "count": 2, "values": [ 1.0, 1.0 ] },
+        { "name": "BlurPower", "type": "float", "count": 1, "values": [ 5.0 ] },
+        { "name": "Center", "type": "float", "count": 2, "values": [ 0.5, 0.5 ] },
+        { "name": "ColorRate", "type": "float", "count": 1, "values": [ 0.0 ] },
+        { "name": "MaskRate", "type": "float", "count": 1, "values": [ 0.0 ] },
+        { "name": "MaskSmoothstep", "type": "float", "count": 2, "values": [ 0.0, 1.0 ] },
+        { "name": "ScreenPosition", "type": "float", "count": 2, "values": [ 0.5, 1.0 ] }
+    ]
+}

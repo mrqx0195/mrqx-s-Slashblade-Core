@@ -51,6 +51,10 @@ repositories {
         url 'https://maven.kosmx.dev/'
     }
 
+    maven {
+        url = "https://raw.github.com/0999312/MMMaven/main/repository"
+    }
+
     flatDir {
         dir 'libs'
     }
@@ -124,9 +128,13 @@ dependencies {
 
 //    compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:0.5.0"))
 //    implementation(jarJar("io.github.llamalad7:mixinextras-forge:0.5.0"))
-    implementation 'com.github.0999312:SlashBlade_Resharped:1.21.1-SNAPSHOT'
+//    implementation 'com.github.0999312:SlashBlade_Resharped:1.21.1-SNAPSHOT'
+    implementation "mods.flammpfeil.slashblade:SlashBlade_Resharped:${slash_blade_version}"
 
     implementation "dev.kosmx.player-anim:player-animation-lib-forge:${player_animation_version}"
+
+    implementation "maven.modrinth:tweakerge:0.4.3+mc1.21.1"
+    implementation "maven.modrinth:mafglib:0.4.3+mc1.21.1"
 
     implementation "org.jetbrains:annotations:17.0.0"
 }

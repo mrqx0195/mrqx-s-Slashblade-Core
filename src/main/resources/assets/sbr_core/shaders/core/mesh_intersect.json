@@ -1,0 +1,39 @@
+{
+    "blend": {
+        "func": "add",
+        "srcrgb": "srcalpha",
+        "dstrgb": "one"
+    },
+    "vertex": "sbr_core:mesh_intersect",
+    "fragment": "sbr_core:mesh_intersect",
+    "samplers": [
+        { "name": "Sampler0" },
+        { "name": "Sampler1" }
+    ],
+    "attributes": [
+        "Position",
+        "UV0",
+        "Color",
+        "UV2"
+    ],
+    "uniforms": [
+        { "name": "ModelViewMat", "type": "matrix4x4", "count": 16, "values": [ 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0 ] },
+        { "name": "ProjMat", "type": "matrix4x4", "count": 16, "values": [ 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0 ] },
+        { "name": "ColorModulator", "type": "float", "count": 4, "values": [ 1.0, 1.0, 1.0, 1.0 ] },
+        { "name": "InvScreenSize", "type": "float", "count": 2, "values": [ 1.0, 1.0 ] },
+        { "name": "NearPlane", "type": "float", "count": 1, "values": [ 0.05 ] },
+        { "name": "FarPlane", "type": "float", "count": 1, "values": [ 256.0 ] },
+        { "name": "WidthTop", "type": "float", "count": 1, "values": [ 13.0 ] },
+        { "name": "WidthBottom", "type": "float", "count": 1, "values": [ 0.0 ] },
+        { "name": "VolumePower", "type": "float", "count": 1, "values": [ 7.0 ] },
+        { "name": "AlphaFadePower", "type": "float", "count": 1, "values": [ 1.0 ] },
+        { "name": "BaseIntensity", "type": "float", "count": 1, "values": [ 200.0 ] },
+        { "name": "BasePower", "type": "float", "count": 1, "values": [ 1.55 ] },
+        { "name": "LimIntensity", "type": "float", "count": 1, "values": [ 100.0 ] },
+        { "name": "LimPower", "type": "float", "count": 1, "values": [ 5.0 ] },
+        { "name": "LimColor", "type": "float", "count": 4, "values": [ 0.0, 0.16862745, 1.0, 1.0 ] },
+        { "name": "ColorParam", "type": "float", "count": 4, "values": [ 1.0, 1.0, 1.0, 1.0 ] },
+        { "name": "GlowUvScale", "type": "float", "count": 2, "values": [ 8.0, 2.0 ] },
+        { "name": "GlowUvScroll", "type": "float", "count": 2, "values": [ 0.0, 0.0 ] }
+    ]
+}

@@ -27,19 +27,4 @@ public abstract class MixinPlayerAnimationOverrider {
             NeoForge.EVENT_BUS.post(new SlashBladePlayerAnimationRegistryEvent(animation));
         }
     }
-
-//    @WrapOperation(method = "onBladeAnimationStart(Lmods/flammpfeil/slashblade/event/BladeMotionEvent;)V",
-//        at = @At(
-//            value = "INVOKE",
-//            target = "Lmods/flammpfeil/slashblade/compat/playerAnim/VmdAnimation;play()V",
-//            remap = false
-//        ),
-//        remap = false
-//    )
-//    private void wrapOnBladeAnimationStart(VmdAnimation instance, Operation<Void> original, @Local(name = "player") AbstractClientPlayer player) {
-//        if (instance instanceof ISlashBladeAnimation slashBladeAnimation) {
-//            player.getMainHandItem().getCapability(ItemSlashBlade.BLADESTATE).ifPresent(slashBladeAnimation::mrqx_s_Slashblade_Core$setSlashBladeState);
-//        }
-//        original.call(instance);
-//    }
 }

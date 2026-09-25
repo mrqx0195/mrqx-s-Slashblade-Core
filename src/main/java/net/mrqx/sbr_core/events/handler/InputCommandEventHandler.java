@@ -2,6 +2,7 @@ package net.mrqx.sbr_core.events.handler;
 
 import mods.flammpfeil.slashblade.event.handler.InputCommandEvent;
 import mods.flammpfeil.slashblade.util.InputCommand;
+import net.minecraft.server.level.ServerPlayer;
 import net.mrqx.sbr_core.utils.InputStream;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -16,15 +17,21 @@ import java.util.EnumSet;
  * 供连段搓招系统查询历史输入。
  */
 @EventBusSubscriber
-public class InputCommandEventHandler {
+public final class InputCommandEventHandler {
     /**
      * 以最高优先级处理输入事件，将按键状态变更记录到输入流中。
      */
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onInputCommandEvent(InputCommandEvent event) {
-        InputStream inputStream = InputStream.getOrCreateInputStream(event.getEntity());
+        ServerPlayer entity = event.getEntity();
+        InputStream inputStream = InputStream.getOrCreateInputStream(entity);
         EnumSet<InputCommand> old = event.getOld();
         EnumSet<InputCommand> current = event.getCurrent();
+        if (entity.onGround()) {
+            current.add(InputCommand.ON_GROUND);
+        } else {
+            current.add(InputCommand.ON_AIR);
+        }
         old.forEach(command -> {
             if (!current.contains(command)) {
                 inputStream.addInput(command, old, InputStream.InputType.END);

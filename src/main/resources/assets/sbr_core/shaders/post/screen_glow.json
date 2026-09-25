@@ -1,0 +1,29 @@
+{
+    "targets": [
+        "swap"
+    ],
+    "passes": [
+        {
+            "name": "sbr_core:screen_glow",
+            "intarget": "minecraft:main",
+            "outtarget": "swap",
+            "use_linear_filter": true,
+            "uniforms": [
+                {
+                    "name": "Aspect",
+                    "values": [ 1.0 ]
+                },
+                {
+                    "name": "SceneBlur",
+                    "values": [ 0.0 ]
+                }
+            ]
+        },
+        {
+            "name": "minecraft:blit",
+            "intarget": "swap",
+            "outtarget": "minecraft:main",
+            "use_linear_filter": true
+        }
+    ]
+}

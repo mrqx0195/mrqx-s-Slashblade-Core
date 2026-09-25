@@ -1,0 +1,45 @@
+{
+    "targets": [
+        "swap"
+    ],
+    "passes": [
+        {
+            "name": "sbr_core:radial_blur",
+            "intarget": "minecraft:main",
+            "outtarget": "swap",
+            "use_linear_filter": true,
+            "uniforms": [
+                {
+                    "name": "BlurPower",
+                    "values": [ 5.0 ]
+                },
+                {
+                    "name": "Center",
+                    "values": [ 0.5, 0.5 ]
+                },
+                {
+                    "name": "ColorRate",
+                    "values": [ 0.0 ]
+                },
+                {
+                    "name": "MaskRate",
+                    "values": [ 0.0 ]
+                },
+                {
+                    "name": "MaskSmoothstep",
+                    "values": [ 0.0, 1.0 ]
+                },
+                {
+                    "name": "ScreenPosition",
+                    "values": [ 0.5, 1.0 ]
+                }
+            ]
+        },
+        {
+            "name": "minecraft:blit",
+            "intarget": "swap",
+            "outtarget": "minecraft:main",
+            "use_linear_filter": true
+        }
+    ]
+}

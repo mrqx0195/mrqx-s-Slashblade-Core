@@ -1,0 +1,32 @@
+{
+    "blend": {
+        "func": "add",
+        "srcrgb": "srcalpha",
+        "dstrgb": "1-srcalpha"
+    },
+    "vertex": "sbr_core:polygon_particle",
+    "fragment": "sbr_core:polygon_particle",
+    "samplers": [
+        { "name": "Sampler0" }
+    ],
+    "attributes": [
+        "Position",
+        "UV0",
+        "Color",
+        "UV2"
+    ],
+    "uniforms": [
+        { "name": "ModelViewMat", "type": "matrix4x4", "count": 16, "values": [ 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0 ] },
+        { "name": "ProjMat", "type": "matrix4x4", "count": 16, "values": [ 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0 ] },
+        { "name": "ColorModulator", "type": "float", "count": 4, "values": [ 1.0, 1.0, 1.0, 1.0 ] },
+        { "name": "AlphaLowPass", "type": "float", "count": 1, "values": [ 0.0 ] },
+        { "name": "AlphaHighPass", "type": "float", "count": 1, "values": [ 1.0 ] },
+        { "name": "AlphaMin", "type": "float", "count": 1, "values": [ 0.0 ] },
+        { "name": "AlphaMax", "type": "float", "count": 1, "values": [ 1.0 ] },
+        { "name": "DualColorMain", "type": "float", "count": 4, "values": [ 1.0, 1.0, 1.0, 1.0 ] },
+        { "name": "DualColorRange", "type": "float", "count": 4, "values": [ 1.0, 1.0, 1.0, 1.0 ] },
+        { "name": "DualColorSplit", "type": "float", "count": 1, "values": [ 0.0 ] },
+        { "name": "DualColorBrightness", "type": "float", "count": 1, "values": [ 1.0 ] },
+        { "name": "Premultiply", "type": "float", "count": 1, "values": [ 0.0 ] }
+    ]
+}

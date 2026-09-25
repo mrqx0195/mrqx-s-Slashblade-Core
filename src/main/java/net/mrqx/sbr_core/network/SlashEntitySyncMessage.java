@@ -60,7 +60,8 @@ public record SlashEntitySyncMessage(long rawPoint, int entityId, String combo) 
                 IConcentrationRank.ConcentrationRanks oldRank = cr.getRank(time);
                 cr.setRawRankPoint(msg.rawPoint);
                 cr.setLastUpdte(time);
-                if (oldRank.level < cr.getRank(time).level) {
+                IConcentrationRank.ConcentrationRanks newRank = cr.getRank(time);
+                if (newRank != null && oldRank != null && oldRank.level < newRank.level) {
                     cr.setLastRankRise(time);
                 }
                 

@@ -1,0 +1,38 @@
+{
+    "blend": {
+        "func": "add",
+        "srcrgb": "one",
+        "dstrgb": "zero"
+    },
+    "vertex": "sbr_core:screen_glow",
+    "fragment": "sbr_core:screen_glow",
+    "attributes": [ "Position" ],
+    "samplers": [
+        { "name": "DiffuseSampler" }
+    ],
+    "uniforms": [
+        { "name": "ProjMat", "type": "matrix4x4", "count": 16, "values": [ 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0 ] },
+        { "name": "InSize", "type": "float", "count": 2, "values": [ 1.0, 1.0 ] },
+        { "name": "OutSize", "type": "float", "count": 2, "values": [ 1.0, 1.0 ] },
+        { "name": "Aspect", "type": "float", "count": 1, "values": [ 1.0 ] },
+        { "name": "SceneBlur", "type": "float", "count": 1, "values": [ 0.0 ] },
+        { "name": "GlowColor0", "type": "float", "count": 3, "values": [ 0.0, 0.0, 0.0 ] },
+        { "name": "GlowCenter0", "type": "float", "count": 2, "values": [ 0.0, 0.0 ] },
+        { "name": "GlowParams0", "type": "float", "count": 4, "values": [ 0.0, 0.0, 0.0, 0.0 ] },
+        { "name": "GlowColor1", "type": "float", "count": 3, "values": [ 0.0, 0.0, 0.0 ] },
+        { "name": "GlowCenter1", "type": "float", "count": 2, "values": [ 0.0, 0.0 ] },
+        { "name": "GlowParams1", "type": "float", "count": 4, "values": [ 0.0, 0.0, 0.0, 0.0 ] },
+        { "name": "GlowColor2", "type": "float", "count": 3, "values": [ 0.0, 0.0, 0.0 ] },
+        { "name": "GlowCenter2", "type": "float", "count": 2, "values": [ 0.0, 0.0 ] },
+        { "name": "GlowParams2", "type": "float", "count": 4, "values": [ 0.0, 0.0, 0.0, 0.0 ] },
+        { "name": "GlowColor3", "type": "float", "count": 3, "values": [ 0.0, 0.0, 0.0 ] },
+        { "name": "GlowCenter3", "type": "float", "count": 2, "values": [ 0.0, 0.0 ] },
+        { "name": "GlowParams3", "type": "float", "count": 4, "values": [ 0.0, 0.0, 0.0, 0.0 ] },
+        { "name": "GlowColor4", "type": "float", "count": 3, "values": [ 0.0, 0.0, 0.0 ] },
+        { "name": "GlowCenter4", "type": "float", "count": 2, "values": [ 0.0, 0.0 ] },
+        { "name": "GlowParams4", "type": "float", "count": 4, "values": [ 0.0, 0.0, 0.0, 0.0 ] },
+        { "name": "GlowColor5", "type": "float", "count": 3, "values": [ 0.0, 0.0, 0.0 ] },
+        { "name": "GlowCenter5", "type": "float", "count": 2, "values": [ 0.0, 0.0 ] },
+        { "name": "GlowParams5", "type": "float", "count": 4, "values": [ 0.0, 0.0, 0.0, 0.0 ] }
+    ]
+}

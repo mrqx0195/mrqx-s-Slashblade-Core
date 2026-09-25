@@ -1,0 +1,49 @@
+{
+    "targets": [
+        "swap"
+    ],
+    "passes": [
+        {
+            "name": "sbr_core:color_correction",
+            "intarget": "minecraft:main",
+            "outtarget": "swap",
+            "use_linear_filter": true,
+            "uniforms": [
+                {
+                    "name": "Saturation",
+                    "values": [ 1.35 ]
+                },
+                {
+                    "name": "Contrast",
+                    "values": [ 1.25 ]
+                },
+                {
+                    "name": "Brightness",
+                    "values": [ 0.06 ]
+                },
+                {
+                    "name": "Tint",
+                    "values": [ 1.05, 1.0, 1.08 ]
+                },
+                {
+                    "name": "RefractiveIndex",
+                    "values": [ 1.3 ]
+                },
+                {
+                    "name": "Dispersion",
+                    "values": [ 0.006 ]
+                },
+                {
+                    "name": "Aspect",
+                    "values": [ 1.0 ]
+                }
+            ]
+        },
+        {
+            "name": "minecraft:blit",
+            "intarget": "swap",
+            "outtarget": "minecraft:main",
+            "use_linear_filter": true
+        }
+    ]
+}

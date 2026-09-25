@@ -36,14 +36,15 @@ public class MrqxSlashBladeCoreConfig {
      */
     @SubscribeEvent
     public static void onLoad(ModConfigEvent.Loading event) {
-        ItemSlashBlade.EX_ENCHANTMENTS.removeIf(enchantment -> {
-            String key = enchantment.toString();
-            if (MrqxSlashBladeCoreConfig.NON_EX_EFFECT_ENCHANTMENT.get()
-                .contains(key)) {
-                MrqxSlashBladeCore.LOGGER.debug("remove exEnchantment: {}", key);
-                return true;
-            }
-            return false;
-        });
+        if (event.getConfig().getSpec() == COMMON_CONFIG) {
+            ItemSlashBlade.EX_ENCHANTMENTS.removeIf(enchantment -> {
+                String key = enchantment.toString();
+                if (MrqxSlashBladeCoreConfig.NON_EX_EFFECT_ENCHANTMENT.get().contains(key)) {
+                    MrqxSlashBladeCore.LOGGER.debug("remove exEnchantment: {}", key);
+                    return true;
+                }
+                return false;
+            });
+        }
     }
 }

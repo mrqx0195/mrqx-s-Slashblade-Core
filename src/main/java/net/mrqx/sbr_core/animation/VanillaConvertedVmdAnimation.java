@@ -23,6 +23,7 @@ import org.joml.Vector3f;
 import javax.annotation.Nullable;
 import java.io.IOException;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * This class is based on the original work from SlashIllager by baguchi.
@@ -282,7 +283,7 @@ public class VanillaConvertedVmdAnimation {
         MmdVmdMotionMc motion = BladeMotionManager.getInstance().getMotion(loc);
         try {
             MOTION_PLAYER.setVmd(motion);
-            eofTime = TimeValueHelper.getMSecFromFrames(motion.getMaxFrame());
+            eofTime = TimeValueHelper.getMSecFromFrames(Objects.requireNonNull(motion).getMaxFrame());
         } catch (Exception e) {
             MrqxSlashBladeCore.LOGGER.error("Failed to set up VMD Motion Animation", e);
         }

@@ -2,6 +2,8 @@ package net.mrqx.sbr_core.utils;
 
 import mods.flammpfeil.slashblade.util.InputCommand;
 import net.minecraft.world.entity.Entity;
+import net.mrqx.sbr_core.MrqxSlashBladeCore;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 import java.util.function.Predicate;
@@ -18,7 +20,7 @@ public class InputStream {
     /**
      * 获取或创建指定实体对应的输入流实例。
      */
-    public static InputStream getOrCreateInputStream(Entity entity) {
+    public synchronized static InputStream getOrCreateInputStream(Entity entity) {
         InputStream inputStream = INPUT_STREAM_MAP.get(entity.getUUID());
         if (inputStream == null) {
             inputStream = new InputStream(entity);
@@ -30,7 +32,7 @@ public class InputStream {
     /**
      * 递增指定实体的 tick 计数，用于超时判定。
      */
-    public static void tick(UUID uuid) {
+    public synchronized static void tick(UUID uuid) {
         if (INPUT_STREAM_MAP.containsKey(uuid)) {
             INPUT_STREAM_MAP.get(uuid).tickCount++;
         }
@@ -53,37 +55,42 @@ public class InputStream {
     /**
      * 清理超出 {@link #INPUT_TIMEOUT} 的过期输入记录。
      */
-    private void cleanTimeOutInput() {
+    private synchronized void cleanTimeOutInput() {
         long time = this.tickCount;
-        while (!keyStream.isEmpty()) {
-            KeyInput lastKey = keyStream.getLast();
-            if (lastKey.time < time - INPUT_TIMEOUT) {
-                keyStream.removeLast();
-            } else {
-                break;
+        try {
+            
+            while (!keyStream.isEmpty()) {
+                KeyInput lastKey = keyStream.getLast();
+                if (lastKey.time < time - INPUT_TIMEOUT) {
+                    keyStream.removeLast();
+                } else {
+                    break;
+                }
             }
-        }
-        while (!keyStream.isEmpty()) {
-            KeyInput firstKey = keyStream.getFirst();
-            if (firstKey.time > time) {
-                keyStream.removeFirst();
-            } else {
-                break;
+            while (!keyStream.isEmpty()) {
+                KeyInput firstKey = keyStream.getFirst();
+                if (firstKey.time > time) {
+                    keyStream.removeFirst();
+                } else {
+                    break;
+                }
             }
+        } catch (Exception e) {
+            MrqxSlashBladeCore.LOGGER.debug("Exception in cleanTimeOutInput...why?", e);
         }
     }
     
     /**
      * 向输入流头部添加一条按键记录。
      */
-    public void addInput(InputCommand inputCommand, EnumSet<InputCommand> commands, InputType type) {
+    public synchronized void addInput(InputCommand inputCommand, EnumSet<InputCommand> commands, InputType type) {
         keyStream.addFirst(new KeyInput(this.tickCount, inputCommand, commands, type));
     }
     
     /**
      * 使用谓词检查输入流中是否存在匹配的按键记录。
      */
-    public boolean checkInputWithPredicate(Predicate<KeyInput> predicate) {
+    public synchronized boolean checkInputWithPredicate(Predicate<KeyInput> predicate) {
         cleanTimeOutInput();
         return keyStream.stream().anyMatch(predicate);
     }
@@ -91,63 +98,72 @@ public class InputStream {
     /**
      * 检查指定指令和类型的按键是否在输入流中。
      */
-    public boolean checkInput(InputCommand targetCommand, InputType type) {
+    public synchronized boolean checkInput(InputCommand targetCommand, @Nullable InputType type) {
         return checkInputWithPredicate(key -> key.inputCommand.equals(targetCommand)
-            && key.type.equals(type)
+            && (type == null || key.type.equals(type))
         );
     }
     
     /**
      * 检查指定指令和类型是否在指定时间范围内出现过。
      */
-    public boolean checkInputWithTime(InputCommand targetCommand, InputType type, long timeLimit) {
+    public synchronized boolean checkInputWithTime(InputCommand targetCommand, @Nullable InputType type, long timeLimit) {
         return checkInputWithPredicate(key -> key.inputCommand.equals(targetCommand)
             && (key.time + timeLimit >= this.tickCount)
-            && key.type.equals(type)
+            && (type == null || key.type.equals(type))
         );
     }
     
     /**
      * 检查指定指令和类型是否在双边界时间范围内出现过。
      */
-    public boolean checkInputWithRangedTime(InputCommand targetCommand, InputType type, long startTimeLimit, long endTimeLimit) {
+    public synchronized boolean checkInputWithRangedTime(InputCommand targetCommand, @Nullable InputType type, long startTimeLimit, long endTimeLimit) {
         return checkInputWithPredicate(key -> key.inputCommand.equals(targetCommand)
             && (key.time + startTimeLimit >= this.tickCount)
             && (key.time + endTimeLimit <= this.tickCount)
-            && key.type.equals(type)
+            && (type == null || key.type.equals(type))
         );
     }
     
     /**
      * 检查输入流中是否存在指定指令，且满足附加按键状态。
      */
-    public boolean checkInputWithCommands(InputCommand targetCommand, InputType type, EnumSet<InputCommand> commands) {
+    public synchronized boolean checkInputWithCommands(InputCommand targetCommand, @Nullable InputType type, EnumSet<InputCommand> commands) {
         return checkInputWithPredicate(key -> key.inputCommand.equals(targetCommand)
             && key.commands.containsAll(commands)
-            && key.type.equals(type)
+            && (type == null || key.type.equals(type))
         );
     }
     
     /**
      * 检查输入流中是否存在指定指令、时间范围和附加按键状态。
      */
-    public boolean checkInputWithCommandsAndTime(InputCommand targetCommand, InputType type, long timeLimit, EnumSet<InputCommand> commands) {
+    public synchronized boolean checkInputWithCommandsAndTime(InputCommand targetCommand, @Nullable InputType type, long timeLimit, EnumSet<InputCommand> commands) {
         return checkInputWithPredicate(key -> key.inputCommand.equals(targetCommand)
             && (key.time + timeLimit >= this.tickCount)
             && key.commands.containsAll(commands)
-            && key.type.equals(type)
+            && (type == null || key.type.equals(type))
         );
     }
     
     /**
      * 检查输入流中是否在双边界时间范围内存在指定指令与附加按键状态。
      */
-    public boolean checkInputWithCommandsAndRangedTime(InputCommand targetCommand, InputType type, long startTimeLimit, long endTimeLimit, EnumSet<InputCommand> commands) {
+    public synchronized boolean checkInputWithCommandsAndRangedTime(InputCommand targetCommand, @Nullable InputType type, long startTimeLimit, long endTimeLimit, EnumSet<InputCommand> commands) {
         return checkInputWithPredicate(key -> key.inputCommand.equals(targetCommand)
             && (key.time + startTimeLimit >= this.tickCount)
             && (key.time + endTimeLimit <= this.tickCount)
             && key.commands.containsAll(commands)
-            && key.type.equals(type)
+            && (type == null || key.type.equals(type))
+        );
+    }
+    
+    public synchronized boolean checkInputWithTimeLineKeyInput(TimeLineKeyInput timeLineKeyInput) {
+        return checkInputWithPredicate(key -> key.inputCommand.equals(timeLineKeyInput.inputCommand)
+            && (key.time + timeLineKeyInput.startBeforeTime >= this.tickCount)
+            && (key.time + timeLineKeyInput.endBeforeTime <= this.tickCount)
+            && key.commands.containsAll(timeLineKeyInput.commands)
+            && (timeLineKeyInput.type == null || key.type.equals(timeLineKeyInput.type))
         );
     }
     
@@ -156,7 +172,7 @@ public class InputStream {
      * <p>
      * 用于复杂连段的判定——要求每个时间段的按键按顺序先后出现。
      */
-    public boolean checkTimeLineInput(LinkedList<TimeLineKeyInput> inputTimeLine) {
+    public synchronized boolean checkTimeLineInput(List<TimeLineKeyInput> inputTimeLine) {
         cleanTimeOutInput();
         
         if (inputTimeLine.isEmpty()) {
@@ -164,9 +180,9 @@ public class InputStream {
         }
         
         long currentReferenceTime = this.tickCount;
-        Iterator<KeyInput> inputIterator = keyStream.iterator();
         
         for (TimeLineKeyInput timelineKey : inputTimeLine) {
+            Iterator<KeyInput> inputIterator = keyStream.iterator();
             long startTime = currentReferenceTime - timelineKey.startBeforeTime;
             long endTime = currentReferenceTime - timelineKey.endBeforeTime;
             boolean found = false;
@@ -180,12 +196,12 @@ public class InputStream {
                     break;
                 }
                 
-                if (nextInput.inputCommand.equals(timelineKey.inputCommand)
-                    && nextInput.type.equals(timelineKey.type)
-                    && nextInput.commands.containsAll(timelineKey.commands)) {
-                    currentReferenceTime = nextInput.time;
-                    found = true;
-                    break;
+                if (nextInput.inputCommand.equals(timelineKey.inputCommand) && nextInput.commands.containsAll(timelineKey.commands)) {
+                    if (timelineKey.type == null || nextInput.type.equals(timelineKey.type)) {
+                        currentReferenceTime = nextInput.time;
+                        found = true;
+                        break;
+                    }
                 }
             }
             
@@ -200,7 +216,14 @@ public class InputStream {
     }
     
     public record TimeLineKeyInput(long startBeforeTime, long endBeforeTime, InputCommand inputCommand,
-                                   EnumSet<InputCommand> commands, InputType type) {
+                                   EnumSet<InputCommand> commands, @Nullable InputType type) {
+        public TimeLineKeyInput(long startBeforeTime, long endBeforeTime, InputCommand inputCommand, EnumSet<InputCommand> commands) {
+            this(startBeforeTime, endBeforeTime, inputCommand, commands, null);
+        }
+        
+        public TimeLineKeyInput(long startBeforeTime, long endBeforeTime, InputCommand inputCommand) {
+            this(startBeforeTime, endBeforeTime, inputCommand, EnumSet.noneOf(InputCommand.class), null);
+        }
     }
     
     public enum InputType {

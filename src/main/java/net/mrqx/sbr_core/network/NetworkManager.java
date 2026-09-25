@@ -12,12 +12,14 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 public class NetworkManager {
     private static final String PROTOCOL_VERSION = "1";
     
-    /**
-     * 注册 {@link SlashEntitySyncMessage} 的 C2S 数据包处理。
-     */
     @SubscribeEvent
     public static void onRegisterPayloadHandlersEvent(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar(PROTOCOL_VERSION);
         registrar.playToClient(SlashEntitySyncMessage.TYPE, SlashEntitySyncMessage.STREAM_CODEC, SlashEntitySyncMessage::handle);
+        registrar.playToClient(JudgementCutEndEffectMessage.TYPE, JudgementCutEndEffectMessage.STREAM_CODEC, JudgementCutEndEffectMessage::handle);
+        registrar.playToClient(JudgementCutEndRangeEffectMessage.TYPE, JudgementCutEndRangeEffectMessage.STREAM_CODEC, JudgementCutEndRangeEffectMessage::handle);
+        registrar.playToClient(DimensionSlashNormalEffectMessage.TYPE, DimensionSlashNormalEffectMessage.STREAM_CODEC, DimensionSlashNormalEffectMessage::handle);
+        registrar.playToClient(DimensionSlashPerfectEffectMessage.TYPE, DimensionSlashPerfectEffectMessage.STREAM_CODEC, DimensionSlashPerfectEffectMessage::handle);
+        registrar.playToClient(DimensionSlashBossEffectMessage.TYPE, DimensionSlashBossEffectMessage.STREAM_CODEC, DimensionSlashBossEffectMessage::handle);
     }
 }

@@ -16,7 +16,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * 处理挥刀动作的合法性校验、连段同步包的发送以及命中回调。
  */
 @EventBusSubscriber
-public class SlashBladeEventHandler {
+public final class SlashBladeEventHandler {
     /**
      * 高优先级检测：如果实体不允许使用当前连段，则取消挥刀动作。
      */

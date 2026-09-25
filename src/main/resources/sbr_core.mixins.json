@@ -16,5 +16,6 @@
   "refmap": "sbr_core.refmap.json",
   "required": true,
   "client": [
+    "client.AccessorPostChain"
   ]
 }

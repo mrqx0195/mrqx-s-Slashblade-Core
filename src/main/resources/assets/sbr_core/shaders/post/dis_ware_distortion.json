@@ -1,0 +1,77 @@
+{
+  "targets": [
+    "distortion",
+    "filter",
+    "grading",
+    "swap"
+  ],
+  "passes": [
+    {
+      "name": "sbr_core:dis_ware_distortion",
+      "intarget": "minecraft:main",
+      "outtarget": "swap",
+      "use_linear_filter": true,
+      "auxtargets": [
+        {
+          "name": "DistortionSampler",
+          "id": "distortion",
+          "bilinear": true
+        },
+        {
+          "name": "FilterSampler",
+          "id": "filter",
+          "bilinear": true
+        },
+        {
+          "name": "GradingSampler",
+          "id": "grading",
+          "bilinear": true
+        }
+      ],
+      "uniforms": [
+        {
+          "name": "Strength",
+          "values": [
+            0.5
+          ]
+        },
+        {
+          "name": "GradingDispersion",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "GradingEdge",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "FilterToneLevel",
+          "values": [
+            1.0
+          ]
+        },
+        {
+          "name": "FilterEmissive",
+          "values": [
+            1.0
+          ]
+        },
+        {
+          "name": "FilterDetone",
+          "values": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "sbr_core:dis_ware_blit",
+      "intarget": "swap",
+      "outtarget": "minecraft:main",
+      "use_linear_filter": true
+    }
+  ]
+}
