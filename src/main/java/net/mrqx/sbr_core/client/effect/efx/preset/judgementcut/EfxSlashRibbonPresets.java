@@ -15,12 +15,18 @@ import org.joml.Vector3f;
 public final class EfxSlashRibbonPresets {
     /**
      * {@code GPU フォロー0}：半径 3 ± 3.3 格的球面边界上持续生成、逆时针螺旋向中心收拢的烟雾条带。
+     * <p>
+     * <b>本层有意改用非 GPU 版的带状类型</b>：该层在参考数据里是 GPU 版带状类型，而本预设用
+     * {@link EfxTypeRibbonFollow} 承载——两套字段集不同，因此本层<b>无法与参考数据逐字段比对</b>。
+     * 不换成 GPU 版的理由：GPU 版那一套（52 字节）的字段取值尚未取证，贸然替换会让本层已验收的观感
+     * 失去依据；而决定观感的量（带宽区间 / 分段 / 配色 / 拉伸）在两套里是同一组语义，
+     * 参照抄写的效果等价。
      */
     public static final EfxConfig BOSS_FOLLOW0 = EfxConfigBuilder.create(
             new EfxTypeRibbonFollow(
                 1152, 0x4C0005FF, 0x730A06FF, 1.0F, 0.0F, 0.0F, 2.5F, 0,
                 new EfxRange(0.2F, 1.0F), new EfxRange(0.0F, 1.0F), 0.0F, 1.0F, 0.0F, 6.0F, 0,
-                1.0F, 0.0F, 0, 0, 0, 0, 0,
+                1, 0, 0, 0, 0, 0, 0,
                 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0.5F, 1.0F,
                 1.0F, 1.0F, 1.0F, 0.5F, 1.0F,
                 0.0F, 0.0F, EfxRange.ZERO))
@@ -58,7 +64,7 @@ public final class EfxSlashRibbonPresets {
             new EfxTypeRibbonFollow(
                 1024, 0xA0032260, 0x730A06FF, 1.0F, 0.0F, 0.0F, 2.5F, 0,
                 new EfxRange(0.5F, 0.5F), new EfxRange(0.1F, 1.0F), 0.0F, 1.0F, 0.0F, 5.0F, 0,
-                2.0F, 1.0F, 0, 0, 0, 0, 0,
+                20, 1, 0, 0, 0, 0, 0,
                 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0.5F, 1.0F,
                 1.0F, 1.0F, 1.0F, 0.5F, 1.0F,
                 0.0F, 0.0F, EfxRange.ZERO))
@@ -92,7 +98,7 @@ public final class EfxSlashRibbonPresets {
             new EfxTypeRibbonFollow(
                 1024, 0xA0032260, 0x730A06FF, 1.0F, 0.0F, 0.0F, 2.5F, 0,
                 new EfxRange(0.5F, 0.5F), new EfxRange(0.1F, 1.0F), 0.0F, 1.0F, 0.0F, 5.0F, 0,
-                2.0F, 1.0F, 0, 0, 0, 0, 0,
+                20, 1, 0, 0, 0, 0, 0,
                 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0.5F, 1.0F,
                 1.0F, 1.0F, 1.0F, 0.5F, 1.0F,
                 0.0F, 0.0F, EfxRange.ZERO))

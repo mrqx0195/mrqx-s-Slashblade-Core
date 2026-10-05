@@ -33,8 +33,10 @@ import net.mrqx.sbr_core.client.effect.efx.EfxRange;
  * @param shadowMultiplier   阴影倍率
  * @param fadeSide           侧面淡出参数
  * @param followFlags        跟随标志位
- * @param stretchDistanceX   拉伸距离 X
- * @param stretchDistanceY   拉伸距离 Y
+ * @param stretchDistanceX   拉伸距离 X。<b>整数语义</b>：参考数据里这 8 字节按 {@code u32} 读是 `2/3/10/20/60`
+ *                           这类小整数、按 {@code float} 读则是非规格化数（`5.6e-45` 之类），
+ *                           所以参考实现虽然声明成 `Vector2`，实际承载的是两个整数。
+ * @param stretchDistanceY   拉伸距离 Y（整数语义，同上）
  * @param unkn               未确证字段
  * @param shapeDivision      形状分段数；现有数据为 0（即未指定）
  * @param splineDivision     样条分段数；现有数据为 0（即未指定）
@@ -70,8 +72,8 @@ public record EfxTypeRibbonFollow(
     float shadowMultiplier,
     float fadeSide,
     int followFlags,
-    float stretchDistanceX,
-    float stretchDistanceY,
+    int stretchDistanceX,
+    int stretchDistanceY,
     int unkn,
     int shapeDivision,
     int splineDivision,
@@ -102,7 +104,7 @@ public record EfxTypeRibbonFollow(
     public static final EfxTypeRibbonFollow DEFAULT = new EfxTypeRibbonFollow(
         0, 0xFFFFFFFF, 0x00000000, 1.0F, 1.0F, 0.0F, 0.0F, 0,
         new EfxRange(1.0F, 0.0F), new EfxRange(1.0F, 0.0F), 0.0F, 0.0F, 0.0F, 0.0F, 0,
-        0.0F, 0.0F, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0,
         0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0.5F, 1.0F,
         1.0F, 1.0F, 1.0F, 0.5F, 1.0F,
         0.0F, 0.0F, EfxRange.ZERO);

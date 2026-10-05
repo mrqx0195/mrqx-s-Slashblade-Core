@@ -313,6 +313,15 @@ public final class EfxPolygonView {
     public final float vanishTicks;
     
     public final float fadeNearStart;
+    /**
+     * 锥角淡出属性（缺失即"关闭"）。
+     * <p>
+     * 与 {@link #fadeNearStart} 那一族是<b>两条并列</b>的淡出属性：面片顶点着色器里读到的那组
+     * 角度常量（锥内 / 外边界、锥轴、边界 alpha、启用权重）就来自本属性，而区间端点来自深度淡出。
+     * 本属性的默认值是"关闭"，且当前六份 EFX 导出里没有任何层覆写它 ⇒ 不改变现有行为。
+     * 算式与两处 D 级近似见 {@link EfxAttributeFadeByAngle} 的类注释。
+     */
+    public final EfxAttributeFadeByAngle fadeByAngle;
     
     public final float fadeNearEnd;
     
@@ -423,8 +432,13 @@ public final class EfxPolygonView {
     public final EfxAttributeFixRandomGenerator fixRandomGenerator;
     
     /**
-     * 取"面向相机的面片"这一组类型属性，并把 GPU 实例化 billboard 折算成等价的 Billboard3D：两个 record 字段同构（颜色 / 配色抖动范围 /
-     * 色彩倍率 / 强度 / 边缘混合范围 / alpha 倍率 / 旋转 / 尺寸三项 / 偏移一一对应），差异只有实例数（{@code instanceCount} 对 {@code Spawn.MaxParticles}）与混合位（{@code BlendFlags} 对 {@code Flags}），折算后其余取值路径可完全共用。
+     * 取"面向相机的面片"这一组类型属性，并把 GPU 实例化 billboard 折算成等价的 Billboard3D：两个 record 在颜色 /
+     * 配色抖动范围 / 色彩倍率 / 强度 / alpha 倍率 / 边缘混合范围 / 旋转 / 尺寸量级八个字段上一一对应，
+     * 差异只有实例数（{@code instanceCount} 对 {@code Spawn.MaxParticles}）与混合位（{@code BlendFlags} 对 {@code Flags}）。
+     * <p>
+     * <b>宽高倍率与偏移一律传中性值</b>：本类型没有这三个字段——DMC5 的载荷到 {@code SizeScalar} 为止
+     * （见 {@link EfxTypeGpuBillboard} 的类注释"载荷边界"）。{@code sizeX} / {@code sizeY} 取
+     * {@link EfxRange#ZERO} 使 {@code 1 + 0} 成为恒等因子，{@code offset} 取 {@link EfxRange#ZERO} 表示不偏移。
      */
     public static EfxTypeBillboard3D effectiveBillboardType(EfxConfig config) {
         EfxTypeGpuBillboard gpu = config.get(EfxTypeGpuBillboard.class);
@@ -432,9 +446,9 @@ public final class EfxPolygonView {
             return new EfxTypeBillboard3D(
                 gpu.blendFlags(), gpu.color(), gpu.colorRange(), gpu.colorRate(), gpu.intensity(),
                 gpu.alphaRate(), gpu.edgeBlendRange(),
-                gpu.rotation(), gpu.sizeScalar(), gpu.sizeX(), gpu.sizeY(),
+                gpu.rotation(), gpu.sizeScalar(), EfxRange.ZERO, EfxRange.ZERO,
                 0, 0, false, false, false,
-                new EfxRange(gpu.offsetX(), gpu.offsetY()));
+                EfxRange.ZERO);
         }
         return config.getOrDefault(EfxTypeBillboard3D.class, EfxTypeBillboard3D.DEFAULT);
     }
@@ -629,6 +643,7 @@ public final class EfxPolygonView {
         }
         // 近端淡出下限：EFX 原值的 2.5 ~ 4 格是第三人称下"贴脸才淡出"的设定，照抄会让第一人称自施法时的胸口 / 腰部层整层 alpha = 0
         this.fadeNearStart = Math.min(fade.nearStart(), MIN_FADE_NEAR_START);
+        this.fadeByAngle = config.getOrDefault(EfxAttributeFadeByAngle.class, EfxAttributeFadeByAngle.DEFAULT);
         this.fadeNearEnd = Math.min(fade.nearEnd(), MIN_FADE_NEAR_END);
         this.fadeFarStart = fade.farStart();
         this.fadeFarEnd = fade.farEnd();

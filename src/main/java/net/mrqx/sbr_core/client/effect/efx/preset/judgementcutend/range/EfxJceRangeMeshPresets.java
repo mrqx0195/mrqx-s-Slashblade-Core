@@ -280,10 +280,12 @@ public final class EfxJceRangeMeshPresets {
             1.0F, 1.0F,
             0.0F, 1.0F,
             0.0F, 0.2F))
+        // 四条轨道的时长统一 60 帧、幅值直接取原值：旧写法把首条写成「时长 1、末值 3」、
+        // 把后三条写成「时长 600、幅值 ×16」，三处都与原数据不符（对照记录见文档 §实现对照）
         .put(new EfxAttributeMeshClip(List.of(
-            EfxJceRangeMeshPresets.track(1, 3, 3),
-            EfxJceRangeMeshPresets.track(600, 0.35F * 16, -0.3F * 16),
-            EfxJceRangeMeshPresets.track(600, 0.35F * 16, -0.3F * 16),
-            EfxJceRangeMeshPresets.track(600, 0.55F * 16, 0.25F * 16))))
+            EfxJceRangeMeshPresets.track(60, 3.0F, 0.0F),
+            EfxJceRangeMeshPresets.track(60, 0.35F, -0.3F),
+            EfxJceRangeMeshPresets.track(60, 0.35F, -0.3F),
+            EfxJceRangeMeshPresets.track(60, 0.55F, 0.25F))))
         .build();
 }

@@ -634,9 +634,7 @@ public final class EfxSlashPolygonPresets {
                 3.0F, 0.0F,
                 0.0F, 0.0F,
                 new EfxRange(3.1415927F, 0.15F),
-                new EfxRange(0.05F, 0.0F),
-                EfxRange.ZERO, EfxRange.ZERO,
-                0.0F, 0.0F))
+                new EfxRange(0.05F, 0.0F)))
         .put(new EfxAttributeSpawn(1, 0, 8, 8, 0, 0, 5, false, 5, 0, 0, 0,
             false, false, false, false, 0, false))
         .put(new EfxAttributeTransform3D(new Vector3f(), new Vector3f(0.0F, -1.5184366F, 0.0F),
@@ -673,9 +671,7 @@ public final class EfxSlashPolygonPresets {
                 3.0F, 0.0F,
                 0.0F, 0.0F,
                 new EfxRange(3.1415927F, 0.1F),
-                new EfxRange(0.05F, 0.0F),
-                EfxRange.ZERO, EfxRange.ZERO,
-                0.0F, 0.0F))
+                new EfxRange(0.05F, 0.0F)))
         .put(new EfxAttributeSpawn(1, 0, 70, 70, 0, 0, 5, false, 10, 0, 0, 0,
             false, false, false, false, 0, false))
         .put(new EfxAttributeTransform3D(new Vector3f(), new Vector3f(),
@@ -717,9 +713,7 @@ public final class EfxSlashPolygonPresets {
                 3.0F, 0.0F,
                 0.0F, 0.0F,
                 new EfxRange(3.1415927F, 0.1F),
-                new EfxRange(0.05F, 0.0F),
-                EfxRange.ZERO, EfxRange.ZERO,
-                0.0F, 0.0F))
+                new EfxRange(0.05F, 0.0F)))
         .put(new EfxAttributeSpawn(1, 0, 150, 150, 0, 0, 5, false, 14, 0, 0, 0,
             false, false, false, false, 0, false))
         .put(new EfxAttributeTransform3D(new Vector3f(), new Vector3f(),

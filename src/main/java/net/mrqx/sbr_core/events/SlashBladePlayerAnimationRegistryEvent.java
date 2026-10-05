@@ -1,17 +1,19 @@
 package net.mrqx.sbr_core.events;
 
 import mods.flammpfeil.slashblade.compat.playerAnim.VmdAnimation;
+import mods.flammpfeil.slashblade.event.client.PlayerAnimationInitEvent;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.Event;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 
 import java.util.Map;
 
 /**
- * 拔刀剑玩家动画注册事件。
+ * Use {@link PlayerAnimationInitEvent} instead.
  * <p>
- * 在动画初始化时触发，允许其他模组在此事件中注册或修改
- * 连段状态到 VMD 动画的映射。
+ * Note: register PlayerAnimationInitEvent handler in {@link FMLCommonSetupEvent} or earlier
  */
+@Deprecated
 public class SlashBladePlayerAnimationRegistryEvent extends Event {
     private final Map<ResourceLocation, VmdAnimation> animation;
     

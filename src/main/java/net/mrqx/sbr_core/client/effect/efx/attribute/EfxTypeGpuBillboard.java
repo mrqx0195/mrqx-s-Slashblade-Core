@@ -9,14 +9,23 @@ import net.mrqx.sbr_core.client.effect.efx.EfxRange;
  * 与 {@link EfxTypeBillboard3D} 的差别只有两处命名：本类型用 {@code instanceCount} 表示
  * <b>同时存在的实例数</b>（Billboard3D 走的是 {@code Spawn.MaxParticles}），
  * 用 {@code BlendFlags} 表示混合位（Billboard3D 叫 {@code Flags}）。
- * 颜色 / 配色幅度 / 色彩倍率 / 强度 / 边缘混合 / 旋转 / 尺寸 / 偏移这些字段两者完全同构，
+ * 颜色 / 配色幅度 / 色彩倍率 / 强度 / 边缘混合 / alpha 倍率 / 旋转 / 尺寸这些字段两者同构，
  * 因此 {@link net.mrqx.sbr_core.client.effect.efx.EfxPolygonView} 会把本类型<b>折算成一个等价的
  * Billboard3D</b> 之后再摊平，整条面片渲染管线得以共用。
  * <p>
- * <b>未建模的字段</b>：{@code unkn3}、{@code ParticleNum}、{@code Flags}、{@code re4Ukn}
- * —— 现有数据的取值分别为 0 / 0 / 0 / 0，且语义未确认；{@code Offset} 是二维
- * （{@code {X, Y}}）而非 {@link EfxTypeBillboard3D} 的"沿视线方向的 {@link EfxRange}"，
- * 故本 record 用两个 {@code float} 承载。
+ * <b>载荷边界：48 字节</b>。本类型在 DMC5 的载荷恰好就是本 record 的 10 个字段
+ * （{@code 8 × 4 + 8 + 8 = 48}）。参考实现对该类型的声明里还有
+ * {@code unkn3} / {@code ParticleNum} / {@code Flags} / {@code re4Ukn} /
+ * {@code SizeX} / {@code SizeY} / {@code Offset} 七个字段，但它们各自带版本门：
+ * {@code ParticleNum} 与 {@code Flags} 需 {@code >= RE4}，{@code SizeX} / {@code SizeY} /
+ * {@code Offset} 需 {@code >= RERT}，而 DMC5 的版本早于 RE4 —— 所以
+ * <b>DMC5 的载荷里根本不写它们</b>（这也解释了 JSON 导出里它们恒为默认值 0，
+ * 那是"没读到就填 0"，不是"读到 0"）。
+ * <p>
+ * <b>因此不要把上述字段补进来。</b>本项目曾一度按参考实现的声明建过
+ * {@code sizeX} / {@code sizeY} / {@code offsetX} / {@code offsetY} 四个字段，
+ * 而全部预设里它们在语义上都只能是 0（{@code 1 + 0} 是恒等因子），
+ * 属于纯粹的死字段 —— 已随载荷边界的确证一并删除。
  *
  * @param instanceCount  同时存在的实例数
  * @param blendFlags     混合标志位
@@ -28,10 +37,6 @@ import net.mrqx.sbr_core.client.effect.efx.EfxRange;
  * @param alphaRate      alpha 倍率
  * @param rotation       画面内滚转：{@code s} 为基准、{@code r} 为随机幅度（弧度）
  * @param sizeScalar     尺寸基准与随机幅度（格）
- * @param sizeX          宽度倍率的附加与随机幅度
- * @param sizeY          高度倍率的附加与随机幅度
- * @param offsetX        二维偏移 X（语义未确认）
- * @param offsetY        二维偏移 Y（语义未确认）
  */
 public record EfxTypeGpuBillboard(
     int instanceCount,
@@ -43,11 +48,7 @@ public record EfxTypeGpuBillboard(
     float edgeBlendRange,
     float alphaRate,
     EfxRange rotation,
-    EfxRange sizeScalar,
-    EfxRange sizeX,
-    EfxRange sizeY,
-    float offsetX,
-    float offsetY
+    EfxRange sizeScalar
 ) implements EfxAttribute {
     /**
      * EFX 属性类型编号。
@@ -59,8 +60,7 @@ public record EfxTypeGpuBillboard(
      */
     public static final EfxTypeGpuBillboard DEFAULT = new EfxTypeGpuBillboard(
         0, 0, 0xFFFFFFFF, 0x00000000, 1.0F, 1.0F, 0.0F, 0.0F,
-        EfxRange.ZERO, new EfxRange(1.0F, 0.0F), EfxRange.ZERO, EfxRange.ZERO,
-        0.0F, 0.0F);
+        EfxRange.ZERO, new EfxRange(1.0F, 0.0F));
     
     @Override
     public int type() {
@@ -70,22 +70,5 @@ public record EfxTypeGpuBillboard(
     @Override
     public String attributeName() {
         return "EFXAttributeTypeGpuBillboard";
-    }
-    
-    /**
-     * 面片实际宽度（格）：{@code SizeScalar × (1 + SizeX)}，两个因子都只取区间下限 {@code s}。
-     * <p>
-     * 与 {@link EfxTypeBillboard3D#width()} 同为"区间下限"的便利算法，
-     * 消费侧实际取的是区间<b>外缘</b> {@code s + r}。
-     */
-    public float width() {
-        return this.sizeScalar.s() * (1.0F + this.sizeX.s());
-    }
-    
-    /**
-     * 面片实际高度（格）：{@code SizeScalar × (1 + SizeY)}，两个因子都只取区间下限 {@code s}。
-     */
-    public float height() {
-        return this.sizeScalar.s() * (1.0F + this.sizeY.s());
     }
 }

@@ -219,9 +219,7 @@ public final class EfxJceRangePolygonPresets {
                 120.0F, 0.0F,
                 0.0F, 0.0F,
                 new EfxRange(3.1415927F, 0.9F),
-                new EfxRange(1.8F, 0.0F),
-                EfxRange.ZERO, EfxRange.ZERO,
-                0.0F, 0.0F))
+                new EfxRange(1.8F, 0.0F)))
         .put(new EfxAttributeSpawn(1, 0, 3, 3, 0, 0, 0, false, 40, 0, 0, 0,
             false, false, false, false, 0, false))
         .put(new EfxAttributeTransform3D(new Vector3f(0.0F, 1.0F, 0.0F), new Vector3f(),
@@ -265,9 +263,7 @@ public final class EfxJceRangePolygonPresets {
                 1.0F, 2.0F,
                 0.0F, 0.0F,
                 new EfxRange(3.1415927F, 2.0F),
-                new EfxRange(0.5F, 1.0F),
-                EfxRange.ZERO, EfxRange.ZERO,
-                0.0F, 0.0F))
+                new EfxRange(0.5F, 1.0F)))
         // ⚠ `SpawnNum` **有意写 (100, 100)**：数据是 `(10, 10)`，这里按"生成量"口径放大了
         //（同族的 `OPENING_GPU_SMOKE_WATER` 对数据 `(20, 20)` 是照抄，故本层属**有意偏离**）。
         // 作者裁决"保持现值 + 记明"。
@@ -317,9 +313,7 @@ public final class EfxJceRangePolygonPresets {
                 0.01F, 0.0F,
                 0.0F, 0.0F,
                 new EfxRange(3.1415927F, 1.8F),
-                new EfxRange(0.5F, 0.0F),
-                EfxRange.ZERO, EfxRange.ZERO,
-                0.0F, 0.0F))
+                new EfxRange(0.5F, 0.0F)))
         .put(new EfxAttributeSpawn(1, 0, 65, 65, 7, 7, 2, false, 0, 0, 0, 0,
             false, false, false, false, 0, false))
         .put(new EfxAttributeTransform3D(new Vector3f(0.0F, 0.2F, 0.0F), new Vector3f(),
@@ -359,9 +353,7 @@ public final class EfxJceRangePolygonPresets {
                 0.02F, 0.0F,
                 0.0F, 0.0F,
                 new EfxRange(3.1415927F, 3.0F),
-                new EfxRange(0.5F, 1.0F),
-                EfxRange.ZERO, EfxRange.ZERO,
-                0.0F, 0.0F))
+                new EfxRange(0.5F, 1.0F)))
         .put(new EfxAttributeSpawn(1, 0, 20, 20, 0, 0, 4, false, 0, 0, 0, 0,
             false, false, false, false, 0, false))
         .put(new EfxAttributeLife(new EfxRange(1.0F, 1.0F), new EfxRange(15.0F, 15.0F),
@@ -401,9 +393,7 @@ public final class EfxJceRangePolygonPresets {
                 32.0F, 0.0F,
                 0.0F, 0.0F,
                 new EfxRange(3.1415927F, 0.06F),
-                new EfxRange(0.06F, 0.0F),
-                EfxRange.ZERO, EfxRange.ZERO,
-                0.0F, 0.0F))
+                new EfxRange(0.06F, 0.0F)))
         .put(new EfxAttributeSpawn(1, 0, 70, 70, 0, 0, 0, false, 0, 0, 0, 0,
             false, false, false, false, 0, false))
         .put(new EfxAttributeTransform3D(new Vector3f(0.0F, 0.1F, 0.0F), new Vector3f(),

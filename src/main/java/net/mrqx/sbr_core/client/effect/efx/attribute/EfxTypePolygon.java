@@ -11,6 +11,17 @@ import net.mrqx.sbr_core.client.effect.efx.EfxRange;
  * ⚠ 本属性<b>只给初始朝向</b>，<b>不承载自转角速度</b>：数据里的 {@code RotationAdd*} 属于
  * {@link EfxAttributeRotateAnim}（{@code type} = 82）。早年照抄时把角速度塞进了本类，
  * 导致"给不含类型属性的层补自转"还得先伪造一个本属性；现已归还给它真正的载体。
+ * <p>
+ * <b>不建模的字段：{@code Flags2}</b>。参考实现的本类型声明里，{@code AlphaRate} 之后还有一个
+ * {@code uint Flags2}（第二个标志字）。它带版本门——那条标记同时覆盖 {@code AlphaRate} 与
+ * {@code Flags2}（{@code EndAt} 指到 {@code Flags2}），而 <b>DMC5 早于该门</b>，
+ * 所以两者在 DMC5 的载荷里<b>都不写</b>、导出恒为 {@code 0}。既然只可能是 0，本类就不承载它
+ * （承载它要在几十处构造点上多写一个恒为 0 的实参）。
+ * <p>
+ * ⚠ <b>该门还决定其后所有字段的偏移</b>：{@code Flags2} 既然不落盘，它后面的字段就整体前移 4 字节——
+ * {@code RotationOrder} 在 {@code +24}、{@code AlphaRateLegacy} 在 {@code +84}，
+ * 而不是"先把 {@code Flags2} 算进去"得到的 {@code +28} / {@code +88}。
+ * 按后者去读二进制会把整段偏移错开一个 4 字节的 {@code uint}。
  *
  * @param flags          混合 / 渲染标志位掩码
  * @param color          颜色 1（常规 ARGB，由 json 的 rgba 交换 R/B 得到）

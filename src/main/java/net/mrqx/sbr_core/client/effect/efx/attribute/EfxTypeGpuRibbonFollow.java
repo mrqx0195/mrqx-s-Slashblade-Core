@@ -19,10 +19,14 @@ import net.mrqx.sbr_core.client.effect.efx.EfxRange;
  * @param intensity        自发光强度
  * @param edgeBlendRange   边缘混合范围
  * @param alphaRate        alpha 倍率
- * @param followFlags      跟随标志位
- * @param particleNum      飘带粒子数（0 = 用默认值）
- * @param segmentNum       分段数（0 = 用默认值）
- * @param controlPointNum  控制点数（0 = 用默认值）
+ * @param followFlags      跟随标志位。<b>⚠ 不要按死字段处理</b>：参考实现把本组字段一起标成
+ *                         "DMC5 不落盘"，但实测该类型的载荷里 {@code +4} 处 <b>100% 有值</b>
+ *                         （取值域 3…20000，常见 100 / 200 / 50 / 500，量级像"长度 / 数量"
+ *                         而非标志位）⇒ 至少有一个字段是真落盘的，只是名字与偏移的对应尚未钉死
+ * @param particleNum      飘带粒子数（说明见 {@code followFlags}）
+ * @param segmentNum       分段数。实测 {@code +8} 与 {@code +12} 是一对<b>相差 1 的计数</b>
+ *                         （`+12 == +8 + 1` 在 740/740 条上恒成立，形态像"控制点数 = 段数 + 1"）
+ * @param controlPointNum  控制点数（说明见 {@code segmentNum}）
  * @param sizeScalar       飘带宽度基准与随机幅度（格）
  * @param stretchDistanceX 拉伸距离 X
  * @param stretchDistanceY 拉伸距离 Y
