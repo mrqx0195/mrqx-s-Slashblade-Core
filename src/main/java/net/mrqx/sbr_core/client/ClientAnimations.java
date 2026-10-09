@@ -23,7 +23,7 @@ public class ClientAnimations {
     private static Map<ResourceLocation, VanillaConvertedVmdAnimation> initAnimations() {
         Map<ResourceLocation, VanillaConvertedVmdAnimation> map = Maps.newHashMap();
         PlayerAnimationOverrider.getInstance().getAnimation().forEach((resourceLocation, vmdAnimation) -> {
-            if (vmdAnimation instanceof AccessorPlayerAnimationBase accessor) {
+            if (vmdAnimation.get() instanceof AccessorPlayerAnimationBase accessor) {
                 map.put(resourceLocation, new VanillaConvertedVmdAnimation(accessor.sbr_core$getLoc(),
                     accessor.sbr_core$getStart(), accessor.sbr_core$getEnd(), accessor.sbr_core$isLoop())
                     .setBlendArms(accessor.sbr_core$isBlendArms()).setBlendLegs(accessor.sbr_core$isBlendLegs()));
