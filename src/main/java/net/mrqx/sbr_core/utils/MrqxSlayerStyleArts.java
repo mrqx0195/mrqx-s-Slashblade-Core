@@ -27,6 +27,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.mrqx.sbr_core.MrqxSlashBladeCore;
 import net.mrqx.sbr_core.entity.EntityAirTrickSummonedSword;
+import net.mrqx.sbr_core.registry.MrqxEntityTypesRegistry;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
@@ -94,7 +95,7 @@ public class MrqxSlayerStyleArts {
                     doAirTrickTeleport(livingEntity, hitEntity);
                 }
             } else {
-                EntityAirTrickSummonedSword airTrickSummonedSword = new EntityAirTrickSummonedSword(MrqxSlashBladeCore.RegistryEvents.AirTrickSummonedSword, livingEntity.level());
+                EntityAirTrickSummonedSword airTrickSummonedSword = new EntityAirTrickSummonedSword(MrqxEntityTypesRegistry.AIR_TRICK_SUMMONED_SWORD.get(), livingEntity.level());
                 
                 airTrickSummonedSword.setOwner(livingEntity);
                 airTrickSummonedSword.setTarget(target);

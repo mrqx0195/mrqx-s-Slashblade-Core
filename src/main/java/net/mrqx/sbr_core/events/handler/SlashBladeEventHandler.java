@@ -1,6 +1,7 @@
 package net.mrqx.sbr_core.events.handler;
 
 import mods.flammpfeil.slashblade.capability.concentrationrank.CapabilityConcentrationRank;
+import mods.flammpfeil.slashblade.capability.concentrationrank.IConcentrationRank;
 import mods.flammpfeil.slashblade.event.BladeMotionEvent;
 import mods.flammpfeil.slashblade.event.SlashBladeEvent;
 import net.mrqx.sbr_core.entity.ISlashBladeEntity;
@@ -33,7 +34,7 @@ public final class SlashBladeEventHandler {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onBladeMotionEventLowPriority(BladeMotionEvent event) {
         if (!event.isCanceled() && !event.getEntity().level().isClientSide() && event.getEntity() instanceof ISlashBladeEntity) {
-            var rank = event.getEntity().getData(CapabilityConcentrationRank.RANK_POINT.get());
+            IConcentrationRank rank = event.getEntity().getData(CapabilityConcentrationRank.RANK_POINT.get());
             SlashEntitySyncMessage msg = new SlashEntitySyncMessage(
                 Math.min(rank.getRankPoint(event.getEntity().level().getGameTime()), rank.getMaxCapacity()),
                 event.getEntity().getId(),

@@ -34,6 +34,9 @@ public interface AccessorPlayerAnimationBase {
     @Accessor("currentTick")
     double sbr_core$getCurrentTick();
     
+    @Accessor("currentTick")
+    void sbr_core$setCurrentTick(double currentTick);
+    
     @Accessor("lastCachedTick")
     double sbr_core$getLastCachedTick();
     
@@ -42,4 +45,7 @@ public interface AccessorPlayerAnimationBase {
     
     @Accessor("isRunning")
     boolean sbr_core$isRunning();
+    
+    @Accessor("isRunning")
+    void sbr_core$setRunning(boolean isRunning);
 }

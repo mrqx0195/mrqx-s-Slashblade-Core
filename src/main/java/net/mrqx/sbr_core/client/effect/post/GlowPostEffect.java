@@ -246,12 +246,7 @@ public final class GlowPostEffect implements PostEffect {
             return null;
         }
         List<PostPass> passes = ((AccessorPostChain) this.chain).getPasses();
-        for (PostPass postPass : passes) {
-            if (postPass.getName().equals(GLOW_PASS)) {
-                return postPass;
-            }
-        }
-        return null;
+        return passes.stream().filter(postPass -> postPass.getName().equals(GLOW_PASS)).findFirst().orElse(null);
     }
     
     @Override

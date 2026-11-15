@@ -3,6 +3,7 @@ package net.mrqx.sbr_core.entity;
 import mods.flammpfeil.slashblade.entity.Projectile;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -132,7 +133,7 @@ public class EntitySlashString extends Projectile {
                 if (!Objects.equals(entity, owner)) {
                     entity.invulnerableTime = 0;
                     entity.hurt(new DamageSource(owner.level().registryAccess()
-                        .registryOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE)
+                        .registryOrThrow(Registries.DAMAGE_TYPE)
                         .getHolderOrThrow(getDamageType()), owner), getDamage());
                 }
             }

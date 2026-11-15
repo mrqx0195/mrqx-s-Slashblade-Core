@@ -75,12 +75,7 @@ public record EfxAttributePtBehavior(String behaviorString, List<EfxBehaviorProp
      */
     @Nullable
     public EfxBehaviorProperty property(String behaviorProperty) {
-        for (EfxBehaviorProperty property : this.properties) {
-            if (property.behaviorProperty().equals(behaviorProperty)) {
-                return property;
-            }
-        }
-        return null;
+        return this.properties.stream().filter(property -> property.behaviorProperty().equals(behaviorProperty)).findFirst().orElse(null);
     }
     
     public boolean has(String behaviorProperty) {

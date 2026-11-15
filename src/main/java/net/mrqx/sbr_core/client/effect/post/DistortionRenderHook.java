@@ -37,13 +37,19 @@ import java.util.Map;
  */
 @EventBusSubscriber(value = Dist.CLIENT)
 public final class DistortionRenderHook {
-    /** 遮罩通道：折射（RG = 偏移方向、B = 缩放增量、A = 强度）。 */
+    /**
+     * 遮罩通道：折射（RG = 偏移方向、B = 缩放增量、A = 强度）。
+     */
     public static final int CHANNEL_DISTORTION = 0;
     
-    /** 遮罩通道：材质色彩滤镜（RGB = 目标色、A = 权重），语义是向目标色收敛。 */
+    /**
+     * 遮罩通道：材质色彩滤镜（RGB = 目标色、A = 权重），语义是向目标色收敛。
+     */
     public static final int CHANNEL_FILTER = 1;
     
-    /** 遮罩通道：屏幕空间逐通道增益（RGB = 增益目标色、A = 乘积权重），语义是逐通道乘性增益。 */
+    /**
+     * 遮罩通道：屏幕空间逐通道增益（RGB = 增益目标色、A = 乘积权重），语义是逐通道乘性增益。
+     */
     public static final int CHANNEL_GRADING = 2;
     
     /**
@@ -52,7 +58,9 @@ public final class DistortionRenderHook {
     public static final ResourceLocation MASK_WHITE =
         MrqxSlashBladeCore.prefix("textures/effect/nullwhite.png");
     
-    /** {@code AFTER_PARTICLES} 阶段：绘制三张遮罩。 */
+    /**
+     * {@code AFTER_PARTICLES} 阶段：绘制三张遮罩。
+     */
     @SubscribeEvent
     public static void onRenderLevelStageAfterParticles(RenderLevelStageEvent event) {
         if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES) {
@@ -61,7 +69,9 @@ public final class DistortionRenderHook {
         renderDistortionMask(event);
     }
     
-    /** {@code AFTER_LEVEL} 阶段：执行遮罩合成。 */
+    /**
+     * {@code AFTER_LEVEL} 阶段：执行遮罩合成。
+     */
     @SubscribeEvent
     public static void onRenderLevelStageAfterLevel(RenderLevelStageEvent event) {
         if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_LEVEL) {
@@ -134,34 +144,25 @@ public final class DistortionRenderHook {
         GL30.glBindFramebuffer(GL30.GL_FRAMEBUFFER, previousFramebuffer);
     }
     
-    /** 来源列表中是否至少有一个仍需写折射遮罩。 */
+    /**
+     * 来源列表中是否至少有一个仍需写折射遮罩。
+     */
     public static boolean anyHasDistortion(List<DistortionSource> sources) {
-        for (DistortionSource source : sources) {
-            if (source.hasDistortion()) {
-                return true;
-            }
-        }
-        return false;
+        return sources.stream().anyMatch(DistortionSource::hasDistortion);
     }
     
-    /** 来源列表中是否至少有一个仍需写材质色彩滤镜遮罩。 */
+    /**
+     * 来源列表中是否至少有一个仍需写材质色彩滤镜遮罩。
+     */
     public static boolean anyHasColorFilter(List<DistortionSource> sources) {
-        for (DistortionSource source : sources) {
-            if (source.hasColorFilter()) {
-                return true;
-            }
-        }
-        return false;
+        return sources.stream().anyMatch(DistortionSource::hasColorFilter);
     }
     
-    /** 来源列表中是否至少有一个仍需写屏幕空间逐通道增益遮罩。 */
+    /**
+     * 来源列表中是否至少有一个仍需写屏幕空间逐通道增益遮罩。
+     */
     public static boolean anyHasScreenGrading(List<DistortionSource> sources) {
-        for (DistortionSource source : sources) {
-            if (source.hasScreenGrading()) {
-                return true;
-            }
-        }
-        return false;
+        return sources.stream().anyMatch(DistortionSource::hasScreenGrading);
     }
     
     /**

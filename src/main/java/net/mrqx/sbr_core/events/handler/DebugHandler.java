@@ -1,14 +1,14 @@
 package net.mrqx.sbr_core.events.handler;
 
-import mods.flammpfeil.slashblade.event.SlashBladeEvent;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-
-@EventBusSubscriber
+//@EventBusSubscriber
 public final class DebugHandler {
-    @SubscribeEvent
-    public static void onInput(SlashBladeEvent.PerformSlashArtEvent event) {
-        // TODO: WIP......
+//    TODO: WIP......
+//    @SubscribeEvent
+//    public static void onInput(SlashBladeEvent.PerformSlashArtEvent event) {
+//        LivingEntity player = event.getEntityLiving();
+//        if (!FMLEnvironment.production && player.getOffhandItem().is(SlashBladeItems.PROUDSOUL_TRAPEZOHEDRON)) {
+//            event.getSlashBladeState().setComboRoot(MrqxComboStateRegistry.VANILLA_STYLE_STANDBY.getId());
+//        }
 //        LivingEntity player = event.getEntityLiving();
 //        if (!FMLEnvironment.production && player.getOffhandItem().is(SlashBladeItems.PROUDSOUL_TRAPEZOHEDRON)) {
 //            Vec3 position = player.position();
@@ -30,5 +30,5 @@ public final class DebugHandler {
 //            }
 //            PacketDistributor.sendToPlayersTrackingEntityAndSelf(player, message);
 //        }
-    }
+//    }
 }

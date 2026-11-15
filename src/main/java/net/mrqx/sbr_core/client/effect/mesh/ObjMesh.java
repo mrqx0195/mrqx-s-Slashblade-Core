@@ -5,6 +5,7 @@ import org.joml.Vector3f;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * 由 SlashBlade 自带的 {@link WavefrontObject} 解析结果"展开"后、可直接逐三角形消费的网格数据。
@@ -118,17 +119,14 @@ public record ObjMesh(List<ObjMesh.Triangle> triangles) {
         Vector3f center = new Vector3f(min).add(max).mul(0.5F);
         float extent = Math.max(max.x - min.x, Math.max(max.y - min.y, max.z - min.z));
         float scale = extent > 1.0E-4F ? 1.0F / extent : 1.0F;
-        List<Triangle> normalized = new ArrayList<>(this.triangles.size());
-        for (Triangle triangle : this.triangles) {
-            normalized.add(new Triangle(
-                move(triangle.p0(), center, scale),
-                move(triangle.p1(), center, scale),
-                move(triangle.p2(), center, scale),
-                triangle.normal(),
-                triangle.u0(), triangle.v0(),
-                triangle.u1(), triangle.v1(),
-                triangle.u2(), triangle.v2()));
-        }
+        List<Triangle> normalized = this.triangles.stream().map(triangle -> new Triangle(
+            move(triangle.p0(), center, scale),
+            move(triangle.p1(), center, scale),
+            move(triangle.p2(), center, scale),
+            triangle.normal(),
+            triangle.u0(), triangle.v0(),
+            triangle.u1(), triangle.v1(),
+            triangle.u2(), triangle.v2())).collect(Collectors.toCollection(() -> new ArrayList<>(this.triangles.size())));
         return new ObjMesh(List.copyOf(normalized));
     }
     

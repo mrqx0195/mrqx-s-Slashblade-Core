@@ -2,6 +2,7 @@ package net.mrqx.sbr_core.client.effect.efx.attribute;
 
 import net.mrqx.sbr_core.client.effect.efx.EfxAttribute;
 import net.mrqx.sbr_core.client.effect.efx.EfxRange;
+import org.joml.Vector3f;
 
 /**
  * 属性 {@code EFXAttributeEmitterShape3D}：发射器形状（对应 json 的 {@code type} = 97）。
@@ -32,7 +33,7 @@ public record EfxAttributeEmitterShape3D(
     int rangeDivideNum,
     int rangeDivideAxis,
     int rotationOrder,
-    org.joml.Vector3f localRotation,
+    Vector3f localRotation,
     EfxRange scaleHorizontal,
     EfxRange scaleVertical
 ) implements EfxAttribute {
@@ -46,7 +47,7 @@ public record EfxAttributeEmitterShape3D(
      */
     public static final EfxAttributeEmitterShape3D DEFAULT = new EfxAttributeEmitterShape3D(
         EfxRange.ZERO, EfxRange.ZERO, EfxRange.ZERO, 0, 0, 0, 0,
-        new org.joml.Vector3f(), EfxRange.ZERO, EfxRange.ZERO);
+        new Vector3f(), EfxRange.ZERO, EfxRange.ZERO);
     
     @Override
     public int type() {

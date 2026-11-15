@@ -84,9 +84,6 @@ public final class TextureAlphaRange {
      */
     private static Range measure(ResourceLocation texture) {
         Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft == null) {
-            return Range.IDENTITY;
-        }
         Optional<Resource> resource = minecraft.getResourceManager().getResource(texture);
         if (resource.isEmpty()) {
             MrqxSlashBladeCore.LOGGER.warn("测不了贴图的 alpha 区间（资源不存在）：{}", texture);
@@ -122,7 +119,7 @@ public final class TextureAlphaRange {
                 }
             }
         }
-        if (highest <= 0) {
+        if (highest == 0) {
             return Range.IDENTITY;
         }
         return new Range(lowest / 255.0F, highest / 255.0F);

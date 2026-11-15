@@ -32,15 +32,7 @@ public final class InputCommandEventHandler {
         } else {
             current.add(InputCommand.ON_AIR);
         }
-        old.forEach(command -> {
-            if (!current.contains(command)) {
-                inputStream.addInput(command, old, InputStream.InputType.END);
-            }
-        });
-        current.forEach(command -> {
-            if (!old.contains(command)) {
-                inputStream.addInput(command, current, InputStream.InputType.START);
-            }
-        });
+        old.stream().filter(command -> !current.contains(command)).forEach(command -> inputStream.addInput(command, old, InputStream.InputType.END));
+        current.stream().filter(command -> !old.contains(command)).forEach(command -> inputStream.addInput(command, current, InputStream.InputType.START));
     }
 }

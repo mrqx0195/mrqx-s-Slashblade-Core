@@ -1,6 +1,5 @@
 package net.mrqx.sbr_core.animation;
 
-import com.google.common.collect.Lists;
 import dev.kosmx.playerAnim.api.TransformType;
 import dev.kosmx.playerAnim.core.util.MathHelper;
 import dev.kosmx.playerAnim.core.util.Vec3f;
@@ -12,10 +11,12 @@ import jp.nyatla.nymmd.core.PmdBone;
 import jp.nyatla.nymmd.types.MmdVector3;
 import mods.flammpfeil.slashblade.SlashBlade;
 import mods.flammpfeil.slashblade.client.renderer.model.BladeMotionManager;
+import mods.flammpfeil.slashblade.compat.playerAnim.VmdAnimation;
 import mods.flammpfeil.slashblade.util.TimeValueHelper;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.resources.ResourceLocation;
 import net.mrqx.sbr_core.MrqxSlashBladeCore;
+import net.mrqx.sbr_core.mixin.compat.playeranimation.AccessorPlayerAnimationBase;
 import org.joml.Quaterniond;
 import org.joml.Vector3d;
 import org.joml.Vector3f;
@@ -68,24 +69,41 @@ public class VanillaConvertedVmdAnimation {
         MOTION_PLAYER = tmpMp;
     }
     
-    int currentTick;
+    protected double currentTick;
     
-    private float tickDelta = 0f;
+    protected float tickDelta = 0f;
     
-    final ResourceLocation loc;
-    final double start;
-    final double end;
-    final double span;
-    boolean loop;
+    public final ResourceLocation loc;
+    public final double start;
+    public final double end;
+    public final double span;
+    protected boolean loop;
+    protected double speed = 1;
     
-    private boolean isRunning = true;
+    protected boolean isRunning = true;
     
-    private boolean blendArms = false;
-    private boolean blendLegs = true;
+    protected boolean blendArms = false;
+    protected boolean blendLegs = true;
     
-    static final List<String> ARMS = Lists.newArrayList("left arm", "right arm");
-    static final List<String> LEGS = Lists.newArrayList("left leg", "right leg");
+    @Nullable
+    protected VmdAnimation wrappedAnimation;
     
+    public static final List<String> ARMS = List.of("left arm", "right arm");
+    public static final List<String> LEGS = List.of("left leg", "right leg");
+    
+    public static VanillaConvertedVmdAnimation of(VmdAnimation vmdAnimation) {
+        if (vmdAnimation.getClone() instanceof AccessorPlayerAnimationBase accessor) {
+            VanillaConvertedVmdAnimation animation = new VanillaConvertedVmdAnimation(accessor.sbr_core$getLoc(),
+                accessor.sbr_core$getStart(), accessor.sbr_core$getEnd(), accessor.sbr_core$isLoop())
+                .setBlendArms(accessor.sbr_core$isBlendArms())
+                .setBlendLegs(accessor.sbr_core$isBlendLegs())
+                .setSpeed(accessor.sbr_core$getSpeed());
+            animation.wrappedAnimation = vmdAnimation;
+            return animation;
+        } else {
+            throw new IllegalStateException("The accessor hasn't injected correctly!");
+        }
+    }
     
     /**
      * @param loc   动画资源路径
@@ -109,10 +127,15 @@ public class VanillaConvertedVmdAnimation {
      * 克隆当前动画（每个实体实例应有独立的动画状态）。
      */
     public VanillaConvertedVmdAnimation getClone() {
+        if (this.wrappedAnimation != null) {
+            return VanillaConvertedVmdAnimation.of(this.wrappedAnimation);
+        }
+        
         VanillaConvertedVmdAnimation tmp = new VanillaConvertedVmdAnimation(this.loc, this.start, this.end, this.loop);
         
         tmp.setBlendArms(this.blendArms);
         tmp.setBlendLegs(this.blendLegs);
+        tmp.setSpeed(this.speed);
         return tmp;
     }
     
@@ -128,7 +151,7 @@ public class VanillaConvertedVmdAnimation {
      * 设置是否混合手臂（不覆盖手臂动画）。
      */
     public VanillaConvertedVmdAnimation setBlendArms(boolean blend) {
-        blendArms = blend;
+        this.blendArms = blend;
         return this;
     }
     
@@ -136,7 +159,12 @@ public class VanillaConvertedVmdAnimation {
      * 设置是否混合腿部（不覆盖腿部动画）。
      */
     public VanillaConvertedVmdAnimation setBlendLegs(boolean blend) {
-        blendLegs = blend;
+        this.blendLegs = blend;
+        return this;
+    }
+    
+    public VanillaConvertedVmdAnimation setSpeed(double speed) {
+        this.speed = speed;
         return this;
     }
     
@@ -145,10 +173,13 @@ public class VanillaConvertedVmdAnimation {
      */
     public void tick() {
         if (this.isRunning) {
-            this.currentTick++;
-            this.loop = false;
-            if (span <= currentTick) {
-                this.stop();
+            this.currentTick += this.speed;
+            if (this.span <= this.currentTick) {
+                if (this.loop) {
+                    this.currentTick -= this.span;
+                } else {
+                    this.stop();
+                }
             }
         }
     }
@@ -171,8 +202,8 @@ public class VanillaConvertedVmdAnimation {
     /**
      * 获取当前播放进度（tick）。
      */
-    public int getCurrentTick() {
-        return currentTick;
+    public double getCurrentTick() {
+        return this.currentTick;
     }
     
     /**
@@ -247,7 +278,7 @@ public class VanillaConvertedVmdAnimation {
     /**
      * 将四元数转换为 ZYX 欧拉角。
      */
-    Vector3d quaternionToEulerZYX(Quaterniond qt) {
+    public static Vector3d quaternionToEulerZYX(Quaterniond qt) {
         Vector3d tmp = new Vector3d();
         Quaterniond normalizedQt = qt.normalize();
         double wx = normalizedQt.w * normalizedQt.x;

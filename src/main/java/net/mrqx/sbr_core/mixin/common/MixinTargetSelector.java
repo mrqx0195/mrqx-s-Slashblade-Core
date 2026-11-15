@@ -35,14 +35,14 @@ public abstract class MixinTargetSelector {
      * <p>
      * 会注入不进去
      */
-    @SuppressWarnings("UnresolvedLocalCapture")
+    @SuppressWarnings({"UnresolvedLocalCapture", "InvalidInjectorMethodSignature"})
     @Inject(method = "getTargettableEntitiesWithinAABB*", at = @At("RETURN"), remap = false)
     private static <E extends Entity & IShootable> void injectGetTargettableEntities2(Level world, double reach, E owner, CallbackInfoReturnable<List<Entity>> cir,
-                                                                                      @Local(name = "list1") List<Entity> targetList, @Local(name = "aabb") AABB aabb) {
+                                                                                      @Local(name = "list1") List<Entity> list1, @Local(name = "aabb") AABB aabb) {
         if (owner.getShooter() instanceof ISlashBladeEntity slashBladeEntity && owner.getShooter() instanceof LivingEntity livingEntity) {
-            List<Entity> list = slashBladeEntity.processTargetList(world, livingEntity, aabb, reach, targetList).stream().distinct().toList();
-            targetList.clear();
-            targetList.addAll(list);
+            List<Entity> list = slashBladeEntity.processTargetList(world, livingEntity, aabb, reach, list1).stream().distinct().toList();
+            list1.clear();
+            list1.addAll(list);
         }
     }
 }

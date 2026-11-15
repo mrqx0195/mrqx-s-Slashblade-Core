@@ -102,6 +102,7 @@ neoForge {
 
         configureEach {
             systemProperty 'forge.logging.markers', 'REGISTRIES'
+            systemProperty 'file.encoding', 'UTF-8'
             logLevel = org.slf4j.event.Level.DEBUG
         }
     }
@@ -120,10 +121,10 @@ configurations {
 }
 
 dependencies {
-    implementation "maven.modrinth:slashblade-resharped:${slash_blade_version}"
+//    implementation "maven.modrinth:slashblade-resharped:${slash_blade_version}"
 //    implementation 'com.github.0999312:SlashBlade_Resharped:1.21.1-SNAPSHOT'
 //    implementation "mods.flammpfeil.slashblade:SlashBlade_Resharped:${slash_blade_version}"
-//    implementation "blank:SlashBladeResharped:${slash_blade_version}"
+    implementation "blank:SlashBladeResharped:${slash_blade_version}"
 
     implementation "dev.kosmx.player-anim:player-animation-lib-forge:${player_animation_version}"
 

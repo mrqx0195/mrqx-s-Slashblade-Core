@@ -12,6 +12,7 @@ import net.mrqx.sbr_core.entity.ISlashBladeEntity;
 import net.mrqx.sbr_core.utils.MrqxSummonedSwordArts;
 
 import javax.annotation.Nullable;
+import java.util.Objects;
 
 /**
  * 远程幻影剑攻击 AI 目标。
@@ -178,31 +179,31 @@ public class SimpleMirageBladeGoal<T extends PathfinderMob & ISlashBladeEntity &
      * 环形幻剑阵的生成数量（S 级及以上评价为 8，否则 6）。
      */
     public int getSpiralSwordCount() {
-        return IConcentrationRank.ConcentrationRanks.S.level <= this.entity.getData(CapabilityConcentrationRank.RANK_POINT)
-            .getRank(this.entity.level().getGameTime()).level ? 8 : 6;
+        return IConcentrationRank.ConcentrationRanks.S.level <= Objects.requireNonNull(this.entity.getData(CapabilityConcentrationRank.RANK_POINT)
+            .getRank(this.entity.level().getGameTime())).level ? 8 : 6;
     }
     
     /**
      * 怒风幻剑阵的生成数量（S 级及以上评价为 8，否则 6）。
      */
     public int getStormSwordCount() {
-        return IConcentrationRank.ConcentrationRanks.S.level <= this.entity.getData(CapabilityConcentrationRank.RANK_POINT)
-            .getRank(this.entity.level().getGameTime()).level ? 8 : 6;
+        return IConcentrationRank.ConcentrationRanks.S.level <= Objects.requireNonNull(this.entity.getData(CapabilityConcentrationRank.RANK_POINT)
+            .getRank(this.entity.level().getGameTime())).level ? 8 : 6;
     }
     
     /**
      * 急袭幻剑阵的生成数量（S 级及以上评价为 8，否则 6）。
      */
     public int getBlisteringSwordCount() {
-        return IConcentrationRank.ConcentrationRanks.S.level <= this.entity.getData(CapabilityConcentrationRank.RANK_POINT)
-            .getRank(this.entity.level().getGameTime()).level ? 8 : 6;
+        return IConcentrationRank.ConcentrationRanks.S.level <= Objects.requireNonNull(this.entity.getData(CapabilityConcentrationRank.RANK_POINT)
+            .getRank(this.entity.level().getGameTime())).level ? 8 : 6;
     }
     
     /**
      * 暴雨幻剑阵的生成数量，基于等级评价计算。
      */
     public int getHeavyRainSwordCount() {
-        return (9 + Math.min(this.entity.getData(CapabilityConcentrationRank.RANK_POINT)
-            .getRank(this.entity.level().getGameTime()).level - 1, 0)) * 2;
+        return (9 + Math.min(Objects.requireNonNull(this.entity.getData(CapabilityConcentrationRank.RANK_POINT)
+            .getRank(this.entity.level().getGameTime())).level - 1, 0)) * 2;
     }
 }

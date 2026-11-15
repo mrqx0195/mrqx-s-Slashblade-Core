@@ -1,26 +1,46 @@
 package net.mrqx.sbr_core.utils;
 
+import com.google.common.collect.Lists;
+import mods.flammpfeil.slashblade.ability.ArrowReflector;
+import mods.flammpfeil.slashblade.ability.TNTExtinguisher;
 import mods.flammpfeil.slashblade.capability.slashblade.BladeStateAccess;
 import mods.flammpfeil.slashblade.capability.slashblade.ISlashBladeState;
+import mods.flammpfeil.slashblade.entity.EntitySlashEffect;
+import mods.flammpfeil.slashblade.entity.IShootable;
 import mods.flammpfeil.slashblade.event.SlashBladeEvent;
 import mods.flammpfeil.slashblade.registry.ComboStateRegistry;
 import mods.flammpfeil.slashblade.registry.combo.ComboState;
 import mods.flammpfeil.slashblade.slasharts.SlashArts;
-import mods.flammpfeil.slashblade.util.AdvancementHelper;
-import mods.flammpfeil.slashblade.util.AttackManager;
-import mods.flammpfeil.slashblade.util.KnockBacks;
+import mods.flammpfeil.slashblade.util.*;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.phys.Vec3;
 import net.mrqx.sbr_core.entity.ISlashBladeEntity;
+import net.neoforged.neoforge.common.CommonHooks;
 import net.neoforged.neoforge.common.NeoForge;
 
+import javax.annotation.Nullable;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
+import java.util.function.Consumer;
+
+import static mods.flammpfeil.slashblade.SlashBladeConfig.SLASHBLADE_DAMAGE_MULTIPLIER;
 
 /**
  * 拔刀剑攻击工具集。
@@ -37,6 +57,149 @@ public class SlashBladeAttackUtils {
      */
     public static boolean isHoldingSlashBlade(LivingEntity livingEntity) {
         return !livingEntity.getMainHandItem().isEmpty() && BladeStateAccess.of(livingEntity.getMainHandItem()).isPresent();
+    }
+    
+    /**
+     * @see AttackManager#areaAttack(LivingEntity, Consumer, float, boolean, boolean, boolean, List)
+     */
+    public static List<Entity> areaAttackWithDamageSource(LivingEntity playerIn, Consumer<LivingEntity> beforeHit, float comboRatio,
+                                                          boolean forceHit, boolean resetHit, boolean mute,
+                                                          @Nullable List<Entity> exclude, DamageSource damageSource) {
+        List<Entity> founds = Lists.newArrayList();
+        
+        if (!playerIn.level().isClientSide()) {
+            founds = TargetSelector.getTargettableEntitiesWithinAABB(playerIn.level(), playerIn);
+            
+            if (exclude != null) {
+                founds.removeAll(exclude);
+            }
+            
+            for (Entity entity : founds) {
+                if (entity instanceof LivingEntity living) {
+                    beforeHit.accept(living);
+                }
+                doMeleeAttackWithDamageSource(playerIn, entity, forceHit, resetHit, comboRatio, damageSource);
+            }
+        }
+        
+        if (!mute) {
+            playerIn.level().playSound(null, playerIn.getX(), playerIn.getY(), playerIn.getZ(),
+                SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 0.5F,
+                0.4F / (playerIn.getRandom().nextFloat() * 0.4F + 0.8F));
+        }
+        
+        return founds;
+    }
+    
+    /**
+     * @see AttackManager#doMeleeAttack(LivingEntity, Entity, boolean, boolean, float)
+     */
+    public static void doMeleeAttackWithDamageSource(LivingEntity attacker, Entity target, boolean forceHit, boolean resetHit, float comboRatio, DamageSource damageSource) {
+        AttackManager.doManagedAttack((t) ->
+            BladeStateAccess.of(attacker.getMainHandItem()).ifPresent((state) -> {
+                try {
+                    state.setOnClick(true);
+                    attackWithDamageSource(attacker, t, comboRatio, damageSource);
+                } finally {
+                    state.setOnClick(false);
+                }
+            }), target, forceHit, resetHit);
+        
+        ArrowReflector.doReflect(target, attacker);
+        TNTExtinguisher.doExtinguishing(target, attacker);
+    }
+    
+    /**
+     * @see AttackManager#areaAttack(Entity, Consumer, double, boolean, boolean, List)
+     */
+    public static <E extends Entity & IShootable> List<Entity> areaAttackWithDamageSource(E owner, Consumer<LivingEntity> beforeHit,
+                                                                                          double reach, boolean forceHit, boolean resetHit,
+                                                                                          @Nullable List<Entity> exclude, DamageSource damageSource) {
+        return areaAttackWithDamageSource(owner, beforeHit, reach, forceHit, resetHit, 1.0F, exclude, damageSource);
+    }
+    
+    /**
+     * @see AttackManager#areaAttack(Entity, Consumer, double, boolean, boolean, float, List)
+     */
+    public static <E extends Entity & IShootable> List<Entity> areaAttackWithDamageSource(E owner, Consumer<LivingEntity> beforeHit,
+                                                                                          double reach, boolean forceHit, boolean resetHit, float comboRatio,
+                                                                                          @Nullable List<Entity> exclude, DamageSource damageSource) {
+        List<Entity> founds = Lists.newArrayList();
+        
+        if (!owner.level().isClientSide()) {
+            founds = TargetSelector.getTargettableEntitiesWithinAABB(owner.level(), reach, owner);
+            
+            if (exclude != null) {
+                founds.removeAll(exclude);
+            }
+            
+            for (Entity entity : founds) {
+                
+                if (entity instanceof LivingEntity living) {
+                    beforeHit.accept(living);
+                }
+                
+                double baseAmount = owner.getDamage();
+                if (owner.getShooter() instanceof LivingEntity living) {
+                    if (!(owner instanceof EntitySlashEffect)) {
+                        HolderLookup.RegistryLookup<Enchantment> enchLookup2 = living.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+                        int powerLevel = EnchantmentHelper.getTagEnchantmentLevel(enchLookup2.getOrThrow(Enchantments.POWER), living.getMainHandItem());
+                        baseAmount += powerLevel * 0.1;
+                    }
+                    baseAmount *= living.getAttributeValue(Attributes.ATTACK_DAMAGE);
+                    baseAmount += AttackHelper.getRankBonus(living);
+                    
+                    baseAmount *= comboRatio * AttackManager.getSlashBladeDamageScale(living) * SLASHBLADE_DAMAGE_MULTIPLIER.get();
+                    
+                }
+                
+                AttackManager.doAttackWith(damageSource, (float) baseAmount, entity, forceHit, resetHit);
+            }
+        }
+        
+        return founds;
+    }
+    
+    /**
+     * @see AttackHelper#attack(LivingEntity, Entity, float)
+     */
+    public static void attackWithDamageSource(LivingEntity attacker, Entity target, float comboRatio, DamageSource damageSource) {
+        if (attacker instanceof Player player && !CommonHooks.onPlayerAttackTarget(player, target)) {
+            return;
+        }
+        if (!target.isAttackable() || target.skipAttackInteraction(attacker)) {
+            return;
+        }
+        
+        boolean isCritical = AttackHelper.isCriticalHit(attacker, target);
+        double baseDamage = AttackHelper.calculateTotalDamage(attacker, target, comboRatio, isCritical);
+        
+        if (baseDamage <= 0.0F) {
+            return;
+        }
+        
+        float knockback = AttackHelper.calculateKnockback(attacker);
+        
+        AttackHelper.FireAspectResult fireAspectResult = AttackHelper.handleFireAspect(attacker, target);
+        
+        Vec3 originalMotion = target.getDeltaMovement();
+        
+        if (attacker.level() instanceof ServerLevel serverLevel) {
+            baseDamage += EnchantmentHelper.modifyDamage(serverLevel, attacker.getMainHandItem(), target, damageSource,
+                (float) attacker.getAttributeValue(Attributes.ATTACK_DAMAGE)) - attacker.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        }
+        
+        boolean damageSuccess = target.hurt(damageSource, (float) baseDamage);
+        
+        if (damageSuccess) {
+            AttackHelper.applyKnockback(attacker, target, knockback);
+            AttackHelper.restoreTargetMotionIfNeeded(target, originalMotion);
+            AttackHelper.playAttackEffects(attacker, target, isCritical);
+            AttackHelper.handleEnchantmentsAndDurability(attacker, target);
+            AttackHelper.handlePostAttackEffects(attacker, target, fireAspectResult);
+        } else {
+            AttackHelper.handleFailedAttack(attacker, target, fireAspectResult);
+        }
     }
     
     /**

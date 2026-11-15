@@ -20,6 +20,7 @@ import org.joml.Vector2f;
 import org.joml.Vector3f;
 
 import javax.annotation.Nullable;
+import java.util.stream.IntStream;
 
 /**
  * 通用面片粒子：把一片带贴图的四边形按 {@link EfxPolygonView} 做
@@ -565,11 +566,9 @@ public class PolygonParticle extends Particle implements DistortionSource {
             // 自由朝向同样支持旋转锚点：把锚点移到原点后旋转，再回到粒子位置
             float anchorX = (this.view.anchorU - 0.5F) * width;
             float anchorY = (0.5F - this.view.anchorV) * height;
-            for (int i = 0; i < 4; i++) {
-                corners[i] = new Vector3f(localX[i] - anchorX, localY[i] - anchorY, 0.0F)
-                    .rotate(rotation)
-                    .add(px, py, pz);
-            }
+            corners = IntStream.range(0, 4).mapToObj(i -> new Vector3f(localX[i] - anchorX, localY[i] - anchorY, 0.0F)
+                .rotate(rotation)
+                .add(px, py, pz)).toArray(Vector3f[]::new);
         }
         // 沿相机视线方向把整片面片前后平移；相机前方 = up × right（Minecraft 为右手坐标系）
         if (this.depthOffset != 0.0F) {

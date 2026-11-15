@@ -7,6 +7,9 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Objects;
+import java.util.stream.IntStream;
+
 /**
  * 地面采样工具：把特效的生成点吸附到"可以立足的方块顶面"。
  * <p>
@@ -52,13 +55,7 @@ public final class GroundSurface {
         }
         // 再向上找：触发点位于地下或方块内部时，取上方第一处空地
         int maxY = Math.min(level.getMaxBuildHeight() - 1, startY + SEARCH_RANGE);
-        for (int cy = startY + 1; cy <= maxY; cy++) {
-            Double surface = surfaceAt(level, x, cy, z);
-            if (surface != null) {
-                return surface + SURFACE_OFFSET;
-            }
-        }
-        return y;
+        return IntStream.rangeClosed(startY + 1, maxY).mapToObj(cy -> surfaceAt(level, x, cy, z)).filter(Objects::nonNull).findFirst().map(surface -> surface + SURFACE_OFFSET).orElse(y);
     }
     
     /**
