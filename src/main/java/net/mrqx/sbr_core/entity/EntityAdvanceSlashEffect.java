@@ -145,37 +145,51 @@ public class EntityAdvanceSlashEffect extends EntitySlashEffect {
             .get("renderConsumerId", this::setRenderConsumerId);
     }
     
+    @Override
     public ResourceLocation getModelLocation() {
         ResourceLocation resourceLocation = ResourceLocation.tryParse(this.getEntityData().get(MODEL_LOCATION));
         return resourceLocation != null ? resourceLocation : DEFAULT_MODEL_LOCATION;
     }
     
-    public void setModelLocation(ResourceLocation value) {
-        this.getEntityData().set(MODEL_LOCATION, value.toString());
+    @Override
+    public void setModelLocation(@Nullable ResourceLocation value) {
+        if (value != null) {
+            this.getEntityData().set(MODEL_LOCATION, value.toString());
+        }
     }
     
+    @Override
     public ResourceLocation getTextureLocation() {
         ResourceLocation resourceLocation = ResourceLocation.tryParse(this.getEntityData().get(TEXTURE_LOCATION));
         return resourceLocation != null ? resourceLocation : DEFAULT_TEXTURE_LOCATION;
     }
     
-    public void setTextureLocation(ResourceLocation value) {
-        this.getEntityData().set(TEXTURE_LOCATION, value.toString());
+    @Override
+    public void setTextureLocation(@Nullable ResourceLocation value) {
+        if (value != null) {
+            this.getEntityData().set(TEXTURE_LOCATION, value.toString());
+        }
     }
     
+    @Override
     public ResourceLocation getRenderConsumerId() {
         ResourceLocation resourceLocation = ResourceLocation.tryParse(this.getEntityData().get(RENDER_CONSUMER_ID));
         return resourceLocation != null ? resourceLocation : DEFAULT_RENDER_CONSUMER_ID;
     }
     
-    public void setRenderConsumerId(ResourceLocation value) {
-        this.getEntityData().set(RENDER_CONSUMER_ID, value.toString());
+    @Override
+    public void setRenderConsumerId(@Nullable ResourceLocation value) {
+        if (value != null) {
+            this.getEntityData().set(RENDER_CONSUMER_ID, value.toString());
+        }
     }
     
+    @Override
     public void setDamageSource(@Nullable DamageSource damageSource) {
         this.damageSource = damageSource;
     }
     
+    @Override
     @Nullable
     public DamageSource getDamageSource() {
         return damageSource;

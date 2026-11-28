@@ -1,35 +1,38 @@
 package net.mrqx.sbr_core.client.utils;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import dev.kosmx.playerAnim.api.TransformType;
-import dev.kosmx.playerAnim.core.util.MathHelper;
-import dev.kosmx.playerAnim.core.util.Vec3f;
 import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.world.entity.LivingEntity;
-import net.mrqx.sbr_core.animation.VanillaConvertedVmdAnimation;
+import net.mrqx.sbr_core.animation.ISlashEntityAnimation;
+import net.mrqx.sbr_core.client.animation.IClientEntityAnimation;
 import net.mrqx.sbr_core.client.model.ISlashBladeEntityModel;
 import net.mrqx.sbr_core.entity.ISlashBladeEntity;
+import org.joml.Vector3f;
 
 import java.util.Map;
 import java.util.function.Consumer;
 
 /**
- * 模型渲染工具类。
- * <p>
- * 提供拔刀剑实体的模型姿态变换、人形模型缩放渲染以及 VMD 动画驱动等静态方法。
+ * 模型渲染工具类（与具体动画后端解耦）。
  */
-public class ModelUtils {
+public final class ModelUtils {
+    private static final Vector3f BODY_ROT_SCRATCH = new Vector3f();
+
+    private ModelUtils() {
+    }
+
     /**
-     * 应用实体模型的身体旋转姿态后执行渲染操作。
+     * 在模型空间施加 {@code body} 根骨骼刚体姿态后执行模型渲染。
      */
     public static void processSlashModel(PoseStack poseStack, ISlashBladeEntityModel model, Consumer<PoseStack> renderAction) {
         poseStack.pushPose();
-        poseStack.mulPose(model.getBodyRot());
+        model.getBodyPose().applyToPoseStack(poseStack);
         renderAction.accept(poseStack);
         poseStack.popPose();
     }
-    
+
     /**
      * 处理幼年人形模型的缩放与位置偏移，分别渲染头部和身体。
      */
@@ -37,7 +40,7 @@ public class ModelUtils {
         poseStack.pushPose();
         float f = 0.75F;
         poseStack.scale(f, f, f);
-        poseStack.translate(0.0F, 1.0f, 0.0F);
+        poseStack.translate(0.0F, 1.0F, 0.0F);
         headRenderAction.accept(poseStack);
         poseStack.popPose();
         poseStack.pushPose();
@@ -47,28 +50,31 @@ public class ModelUtils {
         bodyRenderAction.accept(poseStack);
         poseStack.popPose();
     }
-    
+
     /**
-     * 驱动 VMD 动画：更新模型各部件的位置/旋转，并设置身体旋转角度。
+     * 驱动实体客户端骨骼动画：单次更新根骨骼姿态与各注册部件，并在存在 {@code hat} 外层部件时自动从 {@code head} 同步。
      */
     public static <T extends LivingEntity & ISlashBladeEntity,
         U extends EntityModel<T> & ISlashBladeEntityModel> void processAnimation(T entity, U model) {
-        VanillaConvertedVmdAnimation currentAnimation = entity.getCurrentAnimation();
-        if (currentAnimation != null) {
+        ISlashEntityAnimation rawAnim = entity.getCurrentAnimation();
+        if (rawAnim instanceof IClientEntityAnimation animation && animation.isActive()) {
+            ModelPart bodyPart = model.getBody();
+            BODY_ROT_SCRATCH.set(bodyPart.xRot, bodyPart.yRot, bodyPart.zRot);
+            animation.updateBodyPose(BODY_ROT_SCRATCH, model.getBodyPose());
+
+            ModelPart humanoidHat = model instanceof HumanoidModel<?> hm ? hm.hat : null;
             for (Map.Entry<ModelPart, String> entry : model.getPartMap().entrySet()) {
-                currentAnimation.updatePart(entry.getValue(), entry.getKey());
-                Vec3f rot = currentAnimation.get3DTransform("body", TransformType.ROTATION, new Vec3f(
-                    MathHelper.clampToRadian(model.getBody().xRot),
-                    MathHelper.clampToRadian(model.getBody().yRot),
-                    MathHelper.clampToRadian(model.getBody().zRot)));
-                model.setBodyRotX(rot.getX());
-                model.setBodyRotY(rot.getY());
-                model.setBodyRotZ(rot.getZ());
+                ModelPart part = entry.getKey();
+                if (part == humanoidHat) {
+                    continue;
+                }
+                animation.updatePart(entry.getValue(), part);
+            }
+            if (humanoidHat != null) {
+                humanoidHat.copyFrom(((HumanoidModel<?>) model).head);
             }
         } else {
-            model.setBodyRotX(0);
-            model.setBodyRotY(0);
-            model.setBodyRotZ(0);
+            model.getBodyPose().reset();
         }
     }
 }

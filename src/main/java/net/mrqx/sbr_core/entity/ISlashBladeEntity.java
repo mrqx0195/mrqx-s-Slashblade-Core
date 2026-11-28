@@ -8,7 +8,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
-import net.mrqx.sbr_core.animation.VanillaConvertedVmdAnimation;
+import net.mrqx.sbr_core.animation.ISlashEntityAnimation;
 import net.neoforged.neoforge.common.extensions.IEntityExtension;
 import net.neoforged.neoforge.entity.PartEntity;
 
@@ -26,17 +26,17 @@ import java.util.stream.Stream;
  */
 public interface ISlashBladeEntity {
     /**
-     * 获取当前播放的 VMD 动画。
+     * 获取当前播放的实体动画句柄（双端安全接口）。
      */
     @Nullable
-    default VanillaConvertedVmdAnimation getCurrentAnimation() {
+    default ISlashEntityAnimation getCurrentAnimation() {
         return null;
     }
     
     /**
-     * 设置当前播放的 VMD 动画。
+     * 设置当前播放的实体动画句柄（双端安全接口）。
      */
-    default void setCurrentAnimation(@Nullable VanillaConvertedVmdAnimation currentAnimation) {
+    default void setCurrentAnimation(@Nullable ISlashEntityAnimation currentAnimation) {
     }
     
     /**

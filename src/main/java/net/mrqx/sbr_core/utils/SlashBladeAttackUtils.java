@@ -53,10 +53,17 @@ public class SlashBladeAttackUtils {
     public static final String SUPER_JUDGEMENT_CUT_COUNTER_KEY = "sbr_core.superJudgementCutCounter";
     
     /**
+     * 判断实体主手是否持有指定连招的拔刀剑。
+     */
+    public static boolean isHoldingComboRootSlashBlade(LivingEntity livingEntity, ResourceLocation comboRoot) {
+        return BladeStateAccess.of(livingEntity.getMainHandItem()).filter(state -> state.getComboRoot().equals(comboRoot)).isPresent();
+    }
+    
+    /**
      * 判断实体主手是否持有拔刀剑。
      */
     public static boolean isHoldingSlashBlade(LivingEntity livingEntity) {
-        return !livingEntity.getMainHandItem().isEmpty() && BladeStateAccess.of(livingEntity.getMainHandItem()).isPresent();
+        return BladeStateAccess.of(livingEntity.getMainHandItem()).isPresent();
     }
     
     /**

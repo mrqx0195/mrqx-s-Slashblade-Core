@@ -1,6 +1,7 @@
 package net.mrqx.sbr_core.entity.ai.goal;
 
 import mods.flammpfeil.slashblade.capability.slashblade.BladeStateAccess;
+import mods.flammpfeil.slashblade.registry.ComboStateRegistry;
 import mods.flammpfeil.slashblade.util.TargetSelector;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
@@ -128,7 +129,7 @@ public class SimpleSlashGoal<T extends PathfinderMob & ISlashBladeEntity> extend
      */
     @Override
     public boolean canUse() {
-        return super.canUse() && SlashBladeAttackUtils.isHoldingSlashBlade(mob);
+        return super.canUse() && SlashBladeAttackUtils.isHoldingComboRootSlashBlade(mob, ComboStateRegistry.STANDBY.getId());
     }
     
     /**

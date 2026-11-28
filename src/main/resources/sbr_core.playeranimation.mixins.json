@@ -2,9 +2,9 @@
   "compatibilityLevel": "JAVA_17",
   "minVersion": "0.8",
   "mixins": [
-    "AccessorPlayerAnimationBase",
-    "AccessorVmdAnimation",
-    "MixinPlayerAnimationOverrider"
+    "AccessorPlayerAnimationBase"
+  ],
+  "client": [
   ],
   "package": "net.mrqx.sbr_core.mixin.compat.playeranimation",
   "plugin": "net.mrqx.sbr_core.mixin.compat.playeranimation.PlayerAnimationMixinPlugin",

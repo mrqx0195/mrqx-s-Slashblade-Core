@@ -10,6 +10,7 @@ import net.mrqx.sbr_core.client.effect.debris.DebrisMesh;
 import net.mrqx.sbr_core.client.effect.mesh.MeshShard;
 import net.mrqx.sbr_core.client.effect.mesh.SceneDepthCopy;
 import net.mrqx.sbr_core.client.effect.post.PostEffectRegistry;
+import net.mrqx.sbr_core.client.animation.SlashEntityAnimationRegistry;
 import net.mrqx.sbr_core.client.layer.LayerVanillaStyleBlade;
 import net.mrqx.sbr_core.client.renderer.RendererSlashString;
 import net.mrqx.sbr_core.client.renderer.entity.RendererAdvanceSlashEffect;
@@ -18,6 +19,7 @@ import net.mrqx.sbr_core.registry.MrqxEntityTypesRegistry;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
@@ -60,6 +62,11 @@ public final class ClientHandler {
     @SubscribeEvent
     public static void onFMLCommonSetupEvent(FMLCommonSetupEvent event) {
         SlashBlade.MOD_EVENT_BUS.addListener(ClientHandler::onLayerSlashBladeInitEvent);
+    }
+
+    @SubscribeEvent
+    public static void onFMLClientSetupEvent(FMLClientSetupEvent event) {
+        event.enqueueWork(() -> SlashEntityAnimationRegistry.getInstance().getAnimations());
     }
     
     public static void onLayerSlashBladeInitEvent(LayerSlashBladeInitEvent event) {

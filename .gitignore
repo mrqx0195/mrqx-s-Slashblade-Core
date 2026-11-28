@@ -27,3 +27,4 @@ repo
 /docs/
 
 javac.*
+/.tmp/

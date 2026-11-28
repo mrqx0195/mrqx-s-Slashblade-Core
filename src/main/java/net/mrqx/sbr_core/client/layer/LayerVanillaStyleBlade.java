@@ -4,7 +4,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import mods.flammpfeil.slashblade.capability.slashblade.ISlashBladeState;
 import mods.flammpfeil.slashblade.client.renderer.CarryTypeRenderAction;
-import mods.flammpfeil.slashblade.client.renderer.layers.LayerSlashBlade;
 import mods.flammpfeil.slashblade.client.renderer.model.BladeModelManager;
 import mods.flammpfeil.slashblade.client.renderer.model.obj.WavefrontObject;
 import mods.flammpfeil.slashblade.client.renderer.util.BladeRenderState;
@@ -22,13 +21,14 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import net.mrqx.sbr_core.mixin.client.AccessorLayerSlashBlade;
 
 import java.util.Objects;
 
 /**
  * 原版风格攻击的拔刀剑渲染层。
  */
-public class LayerVanillaStyleBlade<T extends LivingEntity, M extends EntityModel<T>> extends LayerSlashBlade<T, M> {
+public class LayerVanillaStyleBlade<T extends LivingEntity, M extends EntityModel<T>> extends LayerSlashEntityBladeBase<T, M> {
     /**
      * @param renderer 父渲染器
      */
@@ -54,7 +54,7 @@ public class LayerVanillaStyleBlade<T extends LivingEntity, M extends EntityMode
             try (MSAutoCloser ignored1 = MSAutoCloser.pushMatrix(matrixStack)) {
                 matrixStack.translate(0, 1.5, 0);
                 
-                CarryTypeRenderAction carryTypeRenderAction = CARRY_TYPE_RENDER_ACTION_MAP.getOrDefault(state.getCarryType(), CarryTypeRenderAction.DEFAULT_CARRY_TYPE_RENDER_ACTION);
+                CarryTypeRenderAction carryTypeRenderAction = AccessorLayerSlashBlade.sbr_core$getCarryTypeRenderActionMap().getOrDefault(state.getCarryType(), CarryTypeRenderAction.DEFAULT_CARRY_TYPE_RENDER_ACTION);
                 carryTypeRenderAction.standbyRenderAction().accept(matrixStack);
                 
                 double modelScaleBase = 0.0078125F;
