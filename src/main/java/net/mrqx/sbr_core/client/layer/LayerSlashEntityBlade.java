@@ -80,7 +80,6 @@ public class LayerSlashEntityBlade<T extends LivingEntity, M extends EntityModel
     /**
      * 渲染主方法：渲染副手物品，计算当前连段的动画帧并驱动 MMD 骨骼模型渲染刀与鞘。
      */
-    @SuppressWarnings("AlibabaLowerCamelCaseVariableNaming")
     @Override
     public void render(PoseStack matrixStack, MultiBufferSource bufferIn, int lightIn, T entity, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
         this.renderOffhandItem(matrixStack, bufferIn, lightIn, entity);

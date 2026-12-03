@@ -196,7 +196,6 @@ public class VanillaConvertedVmdAnimation {
      * <p>
      * 若该骨骼被禁用混合则返回原始值。
      */
-    @SuppressWarnings("AlibabaLowerCamelCaseVariableNaming")
     public Vec3f get3DTransform(String boneName, TransformType type, Vec3f value0) {
         this.setupAnim();
         
@@ -243,7 +242,6 @@ public class VanillaConvertedVmdAnimation {
     /**
      * 将四元数转换为 ZYX 欧拉角。
      */
-    @SuppressWarnings("AlibabaLowerCamelCaseVariableNaming")
     Vector3d quaternionToEulerZYX(Quaterniond qt) {
         Vector3d tmp = new Vector3d();
         Quaterniond normalizedQt = qt.normalize();

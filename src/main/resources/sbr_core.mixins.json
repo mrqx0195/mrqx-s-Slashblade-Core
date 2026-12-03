@@ -4,8 +4,6 @@
   "mixins": [
     "common.AccessorComboState",
     "common.AccessorMeleeAttackGoal",
-    "common.AccessorVmdAnimation",
-    "common.MixinAttackHelper",
     "common.MixinComboStateBuilder",
     "common.MixinItemSlashBlade",
     "common.MixinStunManager",

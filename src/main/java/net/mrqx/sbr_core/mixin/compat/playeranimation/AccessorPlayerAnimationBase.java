@@ -1,13 +1,12 @@
-package net.mrqx.sbr_core.mixin.common;
+package net.mrqx.sbr_core.mixin.compat.playeranimation;
 
-import mods.flammpfeil.slashblade.compat.playerAnim.VmdAnimation;
+import mods.flammpfeil.slashblade.compat.playerAnim.PlayerAnimationBase;
 import net.minecraft.resources.ResourceLocation;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
-@SuppressWarnings({"AlibabaLowerCamelCaseVariableNaming", "AlibabaAbstractMethodOrInterfaceMethodMustUseJavadoc"})
-@Mixin(value = VmdAnimation.class, remap = false)
-public interface AccessorVmdAnimation {
+@Mixin(value = PlayerAnimationBase.class, remap = false)
+public interface AccessorPlayerAnimationBase {
     @Accessor("loc")
     ResourceLocation sbr_core$getLoc();
     
@@ -17,6 +16,12 @@ public interface AccessorVmdAnimation {
     @Accessor("end")
     double sbr_core$getEnd();
     
+    @Accessor("span")
+    double sbr_core$getSpan();
+    
+    @Accessor("speed")
+    double sbr_core$getSpeed();
+    
     @Accessor("loop")
     boolean sbr_core$isLoop();
     
@@ -25,4 +30,10 @@ public interface AccessorVmdAnimation {
     
     @Accessor("blendLegs")
     boolean sbr_core$isBlendLegs();
+    
+    @Accessor("blendTorso")
+    boolean sbr_core$isBlendTorso();
+    
+    @Accessor("blendHead")
+    boolean sbr_core$isBlendHead();
 }

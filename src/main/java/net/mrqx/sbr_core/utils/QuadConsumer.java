@@ -6,7 +6,6 @@ package net.mrqx.sbr_core.utils;
  * 接受四个参数且不返回结果，类似于 {@link java.util.function.Consumer} 的四个参数版本。
  */
 @FunctionalInterface
-@SuppressWarnings("AlibabaAbstractMethodOrInterfaceMethodMustUseJavadoc")
 public interface QuadConsumer<T, U, V, W> {
     /**
      * 对给定的四个参数执行此操作。

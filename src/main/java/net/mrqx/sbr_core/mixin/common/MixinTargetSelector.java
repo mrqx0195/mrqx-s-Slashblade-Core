@@ -35,7 +35,7 @@ public abstract class MixinTargetSelector {
      * <p>
      * 会注入不进去
      */
-    @SuppressWarnings("UnresolvedLocalCapture")
+    @SuppressWarnings({"UnresolvedLocalCapture", "InvalidInjectorMethodSignature"})
     @Inject(method = "getTargettableEntitiesWithinAABB*", at = @At("RETURN"), remap = false)
     private static <E extends Entity & IShootable> void injectGetTargettableEntities2(Level world, double reach, E owner, CallbackInfoReturnable<List<Entity>> cir,
                                                                                       @Local(name = "list1") List<Entity> targetList, @Local(name = "aabb") AABB aabb) {

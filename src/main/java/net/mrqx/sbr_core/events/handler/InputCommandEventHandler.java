@@ -25,15 +25,11 @@ public class InputCommandEventHandler {
         InputStream inputStream = InputStream.getOrCreateInputStream(event.getEntity());
         EnumSet<InputCommand> old = event.getOld();
         EnumSet<InputCommand> current = event.getCurrent();
-        old.forEach(command -> {
-            if (!current.contains(command)) {
-                inputStream.addInput(command, old, InputStream.InputType.END);
-            }
-        });
-        current.forEach(command -> {
-            if (!old.contains(command)) {
-                inputStream.addInput(command, current, InputStream.InputType.START);
-            }
-        });
+        old.stream()
+            .filter(command -> !current.contains(command))
+            .forEach(command -> inputStream.addInput(command, old, InputStream.InputType.END));
+        current.stream()
+            .filter(command -> !old.contains(command))
+            .forEach(command -> inputStream.addInput(command, current, InputStream.InputType.START));
     }
 }

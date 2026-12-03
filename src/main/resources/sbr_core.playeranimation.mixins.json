@@ -2,7 +2,7 @@
   "compatibilityLevel": "JAVA_17",
   "minVersion": "0.8",
   "mixins": [
-    "AccessorVmdAnimation",
+    "AccessorPlayerAnimationBase",
     "MixinPlayerAnimationOverrider"
   ],
   "package": "net.mrqx.sbr_core.mixin.compat.playeranimation",
